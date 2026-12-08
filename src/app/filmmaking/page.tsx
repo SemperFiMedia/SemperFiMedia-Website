@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/filmmaking' },
   title: 'Filmmaking Dallas — Movie Production, Short Films, Documentaries, Interviews',
   description:
-    'Semper Fi Media filmmaking in Dallas–Fort Worth. On-set movie production, short films like the DallasWood series, documentaries, and sit-down interviews, shot and cut by a Marine-led crew.',
+    'Semper Fi Media filmmaking in Dallas–Fort Worth. On-set movie production, short films like the DallasWood series, documentaries, sit-down interviews and talking-head videos, shot and cut by a Marine-led crew.',
 };
 
 const TABS: { id: string; label: string; category: CaseStudyCategory; empty: string; ask: string }[] = [
@@ -46,7 +46,7 @@ const TABS: { id: string; label: string; category: CaseStudyCategory; empty: str
     label: 'Interviews',
     category: 'interview',
     empty: 'No interviews posted yet.',
-    ask: 'Need interviews filmed?',
+    ask: 'Need an interview or talking-head video filmed?',
   },
 ];
 
@@ -103,8 +103,11 @@ export default async function FilmmakingPage() {
               a story to tell.
             </h1>
             <p className="mt-8 max-w-2xl text-lg text-bone-muted">
-              Movie sets, short films, documentaries, and sit-down interviews. From the
-              DallasWood series to on-set work for film productions, every frame is shot and
+              Movie sets, short films, documentaries, sit-down interviews and{' '}
+              <Link href="/corporate/talking-head-video" className="text-brass underline">
+                talking-head videos
+              </Link>
+              . From the DallasWood series to on-set work for film productions, every frame is shot and
               cut with the same Marine discipline we bring to every job.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">

@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <div className="mx-auto max-w-[760px]">
             <DataLabel className="mb-4 text-brass">Legal</DataLabel>
             <h1 className="font-serif text-4xl italic leading-tight md:text-5xl">Privacy Policy</h1>
-            <p className="mt-3 text-sm text-bone-subtle">Last updated: June 16, 2026</p>
+            <p className="mt-3 text-sm text-bone-subtle">Last updated: December 7, 2026</p>
 
             <div className="mt-10 text-lg">
               <P>
@@ -49,6 +49,14 @@ export default function PrivacyPage() {
                 contact, proposal, or referral form, we collect the details you provide — such as
                 your name, email address, phone number, and any message or project information. When
                 you use our on-site chat, we collect the messages you send so we can respond.
+              </P>
+              <P>
+                If you have turned analytics on in the cookie banner, a contact form you send also
+                tells us the first page you opened on this visit, the website that linked you to us,
+                and any campaign tags from the link that first brought you to our site. We use this
+                to learn which of our pages and
+                listings bring inquiries. If you reject analytics, or make no choice, the form sends
+                none of this.
               </P>
               <P>
                 <strong className="text-bone">Information from signing in with Google.</strong> If

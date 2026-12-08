@@ -62,4 +62,22 @@ describe('JSX price spacing', () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  // The build drops the space at the start of a text run that holds an HTML entity (&apos; &rdquo;
+  // &amp; &#x27;) when the run follows a tag or {expression} and continues onto another line.
+  // Until 2026-12-08 /about read "Big Ideas Small Businesswith Doreen Milano" and the home FAQ
+  // "Threerounds included". Write {' '} after the tag or expression and start the text on the next line.
+  it('no text run with an HTML entity starts with a bare space after a tag or expression', () => {
+    const offenders: string[] = [];
+    const entity = '&(?:[a-zA-Z][a-zA-Z0-9]*|#\\d+|#x[0-9a-fA-F]+);';
+    const fault = new RegExp(`(?:(?<!=)>|\\})[ \\t]+(?=[^\\s<{])[^<>{}]*?(?:${entity}[^<>{}]*?\\n|\\n[^<>{}]*?${entity})`, 'g');
+    for (const file of tsxFiles(SRC)) {
+      const source = readFileSync(file, 'utf8');
+      for (const match of source.matchAll(fault)) {
+        const line = source.slice(0, match.index).split('\n').length;
+        offenders.push(`${file.slice(SRC.length + 1)}:${line}  "${match[0].slice(0, 40).replace(/\s+/g, ' ')}…"`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
 });

@@ -89,6 +89,8 @@ export const BLOG_CATEGORIES = {
       'Everything here comes from doing the job. I am a Marine veteran filming across Dallas–Fort Worth out of Forney, and these are written for the business owners and families who hire video, not for other filmmakers.',
     ],
     links: [
+      { href: '/corporate/small-business', label: 'Small business video production' },
+      { href: '/corporate/talking-head-video', label: 'Talking-head video & studio setup' },
       { href: '/pricing', label: 'Published pricing' },
       { href: '/contact', label: 'Book a discovery call' },
     ],
@@ -105,6 +107,8 @@ export const BLOG_CATEGORIES = {
       'I write these so a client walks into a discovery call knowing the right questions. Published rates and plain terms are how I run Semper Fi Media, and these posts explain the thinking behind them.',
     ],
     links: [
+      { href: '/corporate/mission-and-tactical', label: 'Mission & Tactical video' },
+      { href: '/corporate/small-business', label: 'Small business brand films' },
       { href: '/pricing', label: 'Published pricing' },
       { href: '/about', label: 'About Semper Fi Media' },
     ],
@@ -123,6 +127,7 @@ export const BLOG_CATEGORIES = {
     links: [
       { href: '/film-production', label: 'Film production crew & day rates' },
       { href: '/work', label: 'See the work' },
+      { href: '/pricing', label: 'Published pricing' },
     ],
   },
   bts: {

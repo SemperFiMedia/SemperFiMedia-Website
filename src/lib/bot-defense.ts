@@ -31,7 +31,9 @@ export function looksLikeBot(body: unknown): boolean {
     // Missing/unparseable timestamp = no JS executed = scripted client = bot.
     return true;
   }
-  if (Date.now() - loadedAt < MIN_HUMAN_FILL_MS) {
+  const elapsed = Date.now() - loadedAt;
+  // loadedAt is the visitor's device clock. Ahead of the server gives a negative number: a person, not a bot.
+  if (elapsed >= 0 && elapsed < MIN_HUMAN_FILL_MS) {
     return true;
   }
 

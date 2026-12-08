@@ -4,12 +4,32 @@ import { useSearchParams } from 'next/navigation';
 import { DataLabel } from '@/components/primitives/data-label';
 import { track, hasAdsConsent } from '@/lib/analytics/track';
 import { normalizeAndHash, hashPhone } from '@/lib/analytics/hash';
+import { readLeadSource } from '@/lib/lead-source';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
+// Cloudflare scrambles email addresses in the pages it serves; email_off opts this one out.
+// Scrambled, it reads "[email protected]" with scripts off and makes React rebuild the form, wiping what was typed.
+function EmailLink() {
+  return (
+    <span
+      dangerouslySetInnerHTML={{
+        __html:
+          '<!--email_off--><a href="mailto:hello@semperfimedia.llc" class="text-brass underline">hello@semperfimedia.llc</a><!--/email_off-->',
+      }}
+    />
+  );
+}
+
 export function ContactForm() {
   return (
-    <Suspense fallback={<div className="text-bone-muted">Loading form…</div>}>
+    <Suspense
+      fallback={
+        <div className="text-bone-muted">
+          Loading form… If it does not appear, email <EmailLink /> or call (817) 239-2664.
+        </div>
+      }
+    >
       <ContactFormInner />
     </Suspense>
   );
@@ -25,7 +45,11 @@ function ContactFormInner() {
   const [serviceValue, setServiceValue] = useState(prefillService);
   const [budgetValue, setBudgetValue] = useState(prefillBudget);
   const [messageValue, setMessageValue] = useState(prefillMessage);
-  const [loadedAt] = useState(() => Date.now());
+  // Counted from the start of the page load, not from when the script woke up: a visitor who
+  // filled the form while it loaded and pressed Send at once was dropped as a bot, with a thank-you.
+  const [loadedAt] = useState(() =>
+    typeof window === 'undefined' ? Date.now() : Math.round(performance.timeOrigin || Date.now()),
+  );
 
   const startedRef = useRef(false);
   const dirtyRef = useRef(false);
@@ -61,6 +85,21 @@ function ContactFormInner() {
     if (prefillBudget) setBudgetValue(prefillBudget);
     if (prefillMessage) setMessageValue(prefillMessage);
   }, [prefillService, prefillBudget, prefillMessage]);
+
+  // Send stays off until the page's script is running. Before that, pressing it would reload
+  // the page with the visitor's details in the address bar and send nothing.
+  const formRef = useRef<HTMLFormElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    // Keep what was picked or typed before the script started; the re-render would reset it.
+    const typed = formRef.current ? new FormData(formRef.current) : null;
+    if (typed) {
+      setServiceValue(String(typed.get('service') ?? ''));
+      setBudgetValue(String(typed.get('budget') ?? ''));
+      setMessageValue(String(typed.get('message') ?? ''));
+    }
+    setReady(true);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -98,6 +137,7 @@ function ContactFormInner() {
     }
 
     try {
+      const source = readLeadSource();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -105,6 +145,8 @@ function ContactFormInner() {
           ...payload,
           // Without ad consent, no event_id, so the server never sends this lead to Meta.
           ...(eventId && hasAdsConsent() ? { event_id: eventId } : {}),
+          // Without analytics consent source is null, so nothing about the visit is sent.
+          ...(source ? { source } : {}),
         }),
       });
       if (!res.ok) {
@@ -134,7 +176,7 @@ function ContactFormInner() {
   const labelClass = 'data-label mb-2 block text-bone-muted';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden opacity-0"
@@ -160,6 +202,7 @@ function ContactFormInner() {
             name="name"
             required
             minLength={2}
+            maxLength={100}
             className={inputClass}
             onFocus={onFieldFocus}
             onBlur={(e) => onFieldBlur('name', e.currentTarget.value)}
@@ -187,6 +230,7 @@ function ContactFormInner() {
             id="phone"
             name="phone"
             type="tel"
+            maxLength={30}
             className={inputClass}
             onFocus={onFieldFocus}
             onBlur={(e) => onFieldBlur('phone', e.currentTarget.value)}
@@ -258,6 +302,7 @@ function ContactFormInner() {
           name="message"
           required
           minLength={10}
+          maxLength={5000}
           rows={messageValue ? 12 : 5}
           value={messageValue}
           onChange={(e) => setMessageValue(e.target.value)}
@@ -266,14 +311,42 @@ function ContactFormInner() {
           onBlur={(e) => onFieldBlur('message', e.currentTarget.value)}
         />
       </div>
-      {status === 'error' && <DataLabel className="text-red-400">ERROR · {errorMessage}</DataLabel>}
-      <button
-        type="submit"
-        className="data-label inline-block bg-brass px-8 py-4 font-bold uppercase text-gunpowder transition-colors hover:bg-golden-hour disabled:opacity-50"
-        disabled={status === 'submitting'}
-      >
-        {status === 'submitting' ? 'Sending…' : 'Send Message →'}
-      </button>
+      {status === 'error' && (
+        <div role="alert">
+          <DataLabel className="text-red-400">ERROR · {errorMessage}</DataLabel>
+          {/* A failed send must never be a dead end: give the visitor another way to get through. */}
+          <p className="mt-2 text-sm text-bone-muted">
+            Your message did not send. Email{' '}
+            <a href="mailto:hello@semperfimedia.llc" className="text-brass underline">
+              hello@semperfimedia.llc
+            </a>{' '}
+            or call{' '}
+            <a href="tel:+18172392664" className="text-brass underline">
+              (817) 239-2664
+            </a>
+            .
+          </p>
+        </div>
+      )}
+      <div>
+        <button
+          type="submit"
+          className="data-label inline-block bg-brass px-8 py-4 font-bold uppercase text-gunpowder transition-colors hover:bg-golden-hour disabled:opacity-50"
+          disabled={!ready || status === 'submitting'}
+        >
+          {status === 'submitting' ? 'Sending…' : 'Send Message →'}
+        </button>
+        {/* Always shown, so a visitor whose Send button never wakes up still has a way through. */}
+        {status !== 'error' && (
+          <p className="mt-3 text-sm text-bone-muted">
+            Trouble sending? Email <EmailLink /> or call{' '}
+            <a href="tel:+18172392664" className="text-brass underline">
+              (817) 239-2664
+            </a>
+            .
+          </p>
+        )}
+      </div>
     </form>
   );
 }

@@ -85,7 +85,8 @@ const FAQS: FAQ[] = [
     q: 'How many rounds of revisions do I get?',
     a: (
       <>
-        {ROUNDS_CAP} rounds included in every package. You&apos;ll get a private review link via Vidflow where
+        {ROUNDS_CAP}{' '}
+        rounds included in every package. You&apos;ll get a private review link via Vidflow where
         you can comment directly on the timeline by timecode — no emailing timestamps back and
         forth. Additional rounds beyond the included {ROUNDS} are billed hourly.
       </>

@@ -14,7 +14,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   alternates: { canonical: '/social-reels/fleming-photos' },
-  title: 'Fleming Photos — Behind-the-Scenes Model Shoot Reels | Semper Fi Media',
+  title: { absolute: 'Fleming Photos — Behind-the-Scenes Model Shoot Reels | Semper Fi Media' },
   description:
     'Behind-the-scenes reels Semper Fi Media filmed and cut for Fleming Photos: themed group shoots, western sets, fashion, and the photographers at work. Vertical reels for Instagram and TikTok.',
 };

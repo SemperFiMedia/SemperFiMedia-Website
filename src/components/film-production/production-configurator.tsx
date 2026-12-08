@@ -117,7 +117,8 @@ export function ProductionConfigurator() {
     lines.push(``, `Tell me about the production: dates, locations, and scope.`);
 
     const params = new URLSearchParams();
-    params.set('service', 'film-production');
+    // Must be one of the contact form's Service options, or the form opens with Service blank.
+    params.set('service', 'other');
     params.set(
       'budget',
       breakdown.total >= 10000 ? '10k-plus' : breakdown.total >= 5000 ? '5k-10k' : '3k-5k',
@@ -282,8 +283,8 @@ export function ProductionConfigurator() {
                       </div>
                     </div>
                     <p className="mt-1 text-xs text-bone-muted">
-                      Required · {perDiemHeads} crew × {formatPrice(PER_DIEM_RATE)} (M&amp;IE).
-                      Multi-day quoted on call.
+                      Required · {perDiemHeads} crew × {formatPrice(PER_DIEM_RATE)}{' '}
+                      (M&amp;IE). Multi-day quoted on call.
                     </p>
                   </div>
                 </div>

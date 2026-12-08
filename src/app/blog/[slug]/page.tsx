@@ -8,6 +8,7 @@ import { Nav } from '@/components/nav/nav';
 import { Footer } from '@/components/footer/footer';
 import { DataLabel } from '@/components/primitives/data-label';
 import { BrassButton } from '@/components/primitives/brass-button';
+import { PortableLink } from '@/components/primitives/portable-link';
 import { getBlogPostBySlug, getAllBlogPosts, getRelatedBlogPosts } from '@/sanity/queries';
 import { urlForImage } from '@/sanity/image';
 import { env } from '@/lib/env';
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const builder = post.coverImage ? urlForImage(post.coverImage) : null;
   return {
     alternates: { canonical: `/blog/${slug}` },
-    title,
+    // Some posts' SEO titles already end in the brand; the site template would add it a second time.
+    title: title.includes('Semper Fi Media') ? { absolute: title } : title,
     description,
     openGraph: {
       title,
@@ -85,24 +87,7 @@ const portableComponents = (fallbackAlt: string) => ({
       <p className="mb-5 leading-relaxed text-bone-muted">{children}</p>
     ),
   },
-  marks: {
-    link: ({
-      children,
-      value,
-    }: {
-      children?: React.ReactNode;
-      value?: { href?: string };
-    }) => (
-      <a
-        href={value?.href}
-        className="text-brass underline hover:text-golden-hour"
-        target={value?.href?.startsWith('http') ? '_blank' : undefined}
-        rel={value?.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-      >
-        {children}
-      </a>
-    ),
-  },
+  marks: { link: PortableLink },
   list: {
     bullet: ({ children }: { children?: React.ReactNode }) => (
       <ul className="mb-5 list-disc space-y-2 pl-6 text-bone-muted">{children}</ul>

@@ -8,6 +8,8 @@ const SERVICES = [
   { href: '/weddings', label: 'Cinema Weddings' },
   { href: '/corporate/music-videos', label: 'Music Videos' },
   { href: '/corporate/mission-and-tactical', label: 'Mission & Tactical' },
+  { href: '/corporate/small-business', label: 'Small Business Video' },
+  { href: '/corporate/talking-head-video', label: 'Talking-Head Video' },
   { href: '/social-reels', label: 'Social Media Reels' },
   { href: '/session-capture', label: 'Session Capture' },
   { href: '/corporate/drone', label: 'Drone & Aerial' },

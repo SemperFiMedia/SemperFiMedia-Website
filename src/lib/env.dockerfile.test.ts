@@ -58,4 +58,10 @@ describe('Dockerfile build args', () => {
   it.each(names)('%s is forwarded as an ENV', (name) => {
     expect(dockerLines.has(`ENV ${name}=$${name}`)).toBe(true);
   });
+
+  it('gives the booking link a default when Railway has no value (the chat widget relies on it)', () => {
+    expect(
+      dockerLines.has('ENV NEXT_PUBLIC_CAL_LINK=${NEXT_PUBLIC_CAL_LINK:-semperfimedia/discovery}'),
+    ).toBe(true);
+  });
 });

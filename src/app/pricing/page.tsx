@@ -31,20 +31,23 @@ import { DataLabel } from '@/components/primitives/data-label';
 import { BrassButton } from '@/components/primitives/brass-button';
 import { PricingJumpNav } from '@/components/pricing/jump-nav';
 import { OfferCatalogJsonLd } from '@/components/seo/structured-data';
+import { FaqSection } from '@/components/seo/faq-section';
 import { ViewContent } from '@/components/analytics/view-content';
 import { revisionRoundsLabel } from '@/lib/revisions';
 import { HOURLY_RATE } from '@/lib/hourly-rate';
 import { SOCIAL_REEL_PRICE, SOCIAL_REEL_PACKS, socialReelLadderLabel } from '@/lib/social-reels';
-import { corporateStartingPrice, corporateTierById, corporateTierSummary } from '@/lib/corporate';
+import { corporateStartingPrice, corporateTierById, corporateTierPhrase } from '@/lib/corporate';
+import { HALF_DAY_FAQ, HOURLY_FAQ, REVISIONS_FAQ, SHOOT_HOURS_FAQ } from '@/lib/event-faqs';
 import { LAUNCH_BUNDLES, bundlePartsLabel, bundleSavings } from '@/lib/bundles';
 import { MUSIC_VIDEO_PRICE, musicVideoDeliveryLabel } from '@/lib/music-videos';
 import { droneBundleSavings, dronePackageById, droneStartingPrice } from '@/lib/drone';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/pricing' },
-  title: 'Pricing — Transparent Rates for Dallas Video & Web | Semper Fi Media',
+  // Already 57 characters; the brand suffix would push it past what Google shows.
+  title: { absolute: 'Dallas Video Production Pricing — Half-Day & Hourly Rates' },
   description:
-    'Published pricing for cinema weddings, corporate video, conference session capture, music videos, trailer editing, website design, and DFW film production day rates. Every tier, every add-on, transparent — no mystery quoting.',
+    'Published Dallas–Fort Worth video pricing: half-day and full-day shoots, the hourly rate, weddings, session capture, music videos, websites and crew day rates.',
 };
 
 const SERVICE_OVERVIEW = [
@@ -64,7 +67,7 @@ const SERVICE_OVERVIEW = [
     title: 'Corporate Video',
     startingPrice: formatPrice(corporateStartingPrice()),
     priceNote: 'starting · 3 tiers',
-    description: `${corporateTierSummary()}, Full Production (quoted). Covers every Corporate niche: Mission & Tactical, Small Business, Faith & Community, Conventions, Quinceañeras, Birthdays.`,
+    description: `${corporateTierPhrase()}. Full Production is custom quoted. Covers every Corporate niche: Mission & Tactical, Small Business, Faith & Community, Conventions, Quinceañeras, Birthdays.`,
     href: '/corporate#pricing',
     linkLabel: 'See Corporate Pricing →',
   },
@@ -154,7 +157,7 @@ const HOURLY = [
     name: 'Pre-Production',
     price: formatPrice(HOURLY_RATE),
     unit: '/ hour',
-    note: 'Treatment writing, shot list development, location scouts, and pre-production meetings — billed hourly whether we\'re on Zoom or in person.',
+    note: 'Treatment writing, shot list development, location scouts, and pre-production meetings — billed hourly whether we\'re on Zoom or in person. This rate is for planning and editing time. Filming is priced by the package.',
   },
   {
     label: 'FULL RIGHTS',
@@ -326,6 +329,12 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
+
+        <FaqSection
+          eyebrow="PRICING FAQ"
+          heading="How the half-day, full-day and hourly rates work."
+          items={[HALF_DAY_FAQ, HOURLY_FAQ, SHOOT_HOURS_FAQ, REVISIONS_FAQ]}
+        />
 
         <section className="bg-black px-6 py-16 text-center md:px-12 md:py-20">
           <p className="text-sm text-bone-subtle">

@@ -50,7 +50,15 @@ const NICHES = [
     label: 'ACCESSIBLE PREMIUM',
     title: 'Small Business Storytelling',
     description:
-      'Dallas restaurants, law firms, med spas, trades. The cinematic polish of a big-agency brand film at pricing built for independent operators.',
+      'Dallas restaurants, law firms, med spas, trades and solo professionals. Brand films, talking-head and interview videos with big-agency polish, at pricing built for independent operators.',
+    emphasized: false,
+  },
+  {
+    href: '/corporate/talking-head-video',
+    label: 'ON CAMERA',
+    title: 'Talking-Head Video & Studio Setup',
+    description:
+      'Coaches, consultants, speakers and owners who are the face of their business. We film you at your home or office, or set up the gear you own and teach you to record on your own. Custom quoted.',
     emphasized: false,
   },
   {
@@ -194,7 +202,7 @@ export default function CorporatePage() {
               shoots. Every niche above plays inside this pricing — Mission &amp; Tactical,
               Small Business, Faith &amp; Community, Conventions, Quinceañeras, Birthdays all
               scope here. Music Videos and Session Capture have their own dedicated pricing
-              pages.
+              pages, and studio setup or coaching visits are custom quoted.
             </p>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {CORPORATE_TIERS.map((tier) => (
@@ -226,7 +234,7 @@ export default function CorporatePage() {
             Don&apos;t see your industry?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-bone-muted">
-            We shoot for brands beyond these four. Book a discovery call and let&apos;s see if
+            We shoot for brands beyond the ones listed here. Book a discovery call and let&apos;s see if
             we&apos;re a fit.
           </p>
           <div className="mt-8 flex justify-center">

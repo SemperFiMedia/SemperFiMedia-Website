@@ -189,6 +189,8 @@ const SEMPER_FI_SERVICES = `# SERVICES OVERVIEW
 These six niche pages don't publish their own prices — they're all delivered on the
 Corporate tiers below. Quote Spotlight (${formatPrice(corporateTierById('spotlight').price)}) or Brand Film (${formatPrice(corporateTierById('brand-film').price)}) accordingly.
 
+- Talking-Head Video & Studio Setup (/corporate/talking-head-video): talking-head and interview videos filmed at the client's home or office; home studio and green screen setup with the client's own gear, on-camera coaching, and footage for AI avatar tools. A finished, edited film is quoted on the Corporate tiers. Setup, coaching, clip batches and avatar footage are custom quoted by TJ (see the rule below).
+
 # WEDDING PRICING (FLAT, PUBLISHED)
 
 | Tier | Price | Includes |
@@ -216,6 +218,13 @@ the price builder applies it automatically, so quote it plainly when a couple as
 
 For corporate, ask what the project is about, the goal, how long the final film needs to be, and single vs. multiple locations. Then recommend the right tier.
 
+**Half-day, hourly and "how many hours" questions:**
+- "Half-day rate" means Spotlight (${formatPrice(corporateTierById('spotlight').price)}). "Full-day rate" means Brand Film (${formatPrice(corporateTierById('brand-film').price)}). Both are packages: the shoot plus the finished film listed above. Neither is bare filming time. This is for Corporate-tier work only. A production company, agency or network hiring crew by the day gets the Film Production day rates, and weddings keep their own tiers.
+- ${hourlyRateLabel()} is for planning and editing time only. Never multiply it by hours on location to price a shoot, and never offer it as a rate for filming, setup, training or coaching.
+- A business owner's talking-head or interview video that we film and edit is quoted on the Corporate tiers, like every small-business film. That means one finished film. Several short clips with no finished film is a clip batch (next rule), and the reel ladder does not price filming one.
+
+**Jobs with no published price. Do NOT quote them and do NOT say they fall under the half-day rate:** setting up a client's own phone, camera, lights, teleprompter or green screen; teaching or coaching someone to film themselves; filming a batch of short talking-head clips; recording clips to train an AI avatar (HeyGen and similar tools). Say: "That is a job TJ quotes personally, so I won't guess at a number." Then collect what they want to record, what gear they already own, how many clips and how long each one is, the city or neighborhood, and their dates, and hand it to TJ with the discovery call link.
+
 # SESSION CAPTURE — CONFERENCE TALKS, KEYNOTES, PANELS (/session-capture)
 
 **${formatPrice(SESSION_CAPTURE_PRICE)} flat.** One conference session, keynote, or panel
@@ -239,7 +248,7 @@ different product and more money for the wrong deliverable.
 The lead question that changes the quote: **one camera or two?** With one angle a vertical
 clip is a static frame with a digital punch-in. The second camera (+${formatPrice(sessionCaptureAddOnById('second-camera').price)}) is what makes the
 social cutdowns hold attention. Also ask how long the session runs — anything past
-${SESSION_CAPTURE_BASE_HOURS} hours onsite adds the hourly rate — and whether it's a solo
+${SESSION_CAPTURE_BASE_HOURS} hours onsite adds ${formatPrice(sessionCaptureAddOnById('extra-hours').price)} per extra onsite hour (the add-on above) — and whether it's a solo
 talk or a panel, since panels need the extra lavaliers.
 
 # MUSIC VIDEOS (/corporate/music-videos)

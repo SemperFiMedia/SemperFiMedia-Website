@@ -46,6 +46,8 @@ ENV NEXT_PUBLIC_GA4_DEBUG=$NEXT_PUBLIC_GA4_DEBUG
 ENV NEXT_PUBLIC_META_PIXEL_ID=$NEXT_PUBLIC_META_PIXEL_ID
 ENV NEXT_PUBLIC_LEAD_VALUE_USD=$NEXT_PUBLIC_LEAD_VALUE_USD
 ENV NEXT_PUBLIC_CAL_LINK=$NEXT_PUBLIC_CAL_LINK
+# Unset in Railway arrives here as '', which baked cal.com's home page into the booking embeds.
+ENV NEXT_PUBLIC_CAL_LINK=${NEXT_PUBLIC_CAL_LINK:-semperfimedia/discovery}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1

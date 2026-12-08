@@ -7,9 +7,10 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { Reveal } from '@/components/primitives/reveal';
 
 export const metadata: Metadata = {
-  title: 'The Marine Code — About Semper Fi Media',
+  // Absolute: the title already names the brand, so the layout template must not append it again.
+  title: { absolute: 'Veteran-Owned Dallas Video Production — About Semper Fi Media' },
   description:
-    'Meet TJ Gutierrez — Marine Corps veteran, cinematographer, and founder of Semper Fi Media. The five Marine principles we apply to every wedding, brand film, and music video we shoot in Dallas–Fort Worth.',
+    'Meet TJ Gutierrez — Marine Corps veteran, cinematographer, and founder of Semper Fi Media, a veteran-owned video production company in Dallas–Fort Worth. The five Marine principles we apply to every wedding, brand film, and music video we shoot.',
   alternates: {
     canonical: 'https://semperfimedia.llc/about',
     languages: { 'es-US': 'https://semperfimedia.llc/es/about' },
@@ -69,6 +70,8 @@ export default function AboutPage() {
               films your story.
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-bone-muted md:text-xl">
+              Semper Fi Media is a veteran-owned video production company based in Forney,
+              serving Dallas–Fort Worth.
               Five principles from the United States Marine Corps. Applied to every wedding,
               brand film, and music video Semper Fi Media shoots. This is how we work — and why
               we keep getting hired.
@@ -110,8 +113,8 @@ export default function AboutPage() {
                 </p>
                 <p>
                   The name is the principle.{' '}
-                  <em className="font-serif not-italic text-bone">Semper Fidelis</em> — always
-                  faithful — is the Marine Corps motto. It&apos;s also exactly what we promise
+                  <em className="font-serif not-italic text-bone">Semper Fidelis</em>{' '}
+                  — always faithful — is the Marine Corps motto. It&apos;s also exactly what we promise
                   every couple, every business owner, every artist who hands us their story.
                 </p>
               </div>
@@ -182,7 +185,8 @@ export default function AboutPage() {
             <blockquote className="font-serif text-2xl italic leading-snug text-bone md:text-4xl">
               &ldquo;Semper Fi Media has been producing all of my shorts and videos for the last
               3+ years. They even helped with the cinematography for my TV show{' '}
-              <em>Big Ideas Small Business</em> with Doreen Milano!&rdquo;
+              <em>Big Ideas Small Business</em>{' '}
+              with Doreen Milano!&rdquo;
             </blockquote>
             <DataLabel tone="muted" className="mt-6">
               DOREEN MILANO · BIG IDEAS SMALL BUSINESS

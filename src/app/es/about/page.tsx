@@ -7,7 +7,7 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { Reveal } from '@/components/primitives/reveal';
 
 export const metadata: Metadata = {
-  title: 'El Código Marino — Sobre Semper Fi Media',
+  title: { absolute: 'El Código Marino — Sobre Semper Fi Media' },
   description:
     'Conoce a TJ Gutierrez — veterano del Cuerpo de Marines de EE.UU., cinematógrafo y fundador de Semper Fi Media. Cinco principios marinos aplicados a cada boda, video musical, y película de marca en Dallas–Fort Worth.',
   alternates: {

@@ -19,7 +19,8 @@ import {
 import { revisionRoundsWord } from '@/lib/revisions';
 import { socialReelLadderLabel } from '@/lib/social-reels';
 
-const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK ?? 'semperfimedia/discovery';
+// || not ??: the Docker build turns an unset variable into '', which ?? lets through.
+const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK || 'semperfimedia/discovery';
 
 const FLAT_ADD_ONS = SESSION_CAPTURE_ADD_ONS.filter((a) => a.unit === 'flat');
 const QUANTITY_ADD_ONS = SESSION_CAPTURE_ADD_ONS.filter((a) => a.unit !== 'flat');

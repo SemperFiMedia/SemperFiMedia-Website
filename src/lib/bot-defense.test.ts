@@ -50,6 +50,10 @@ describe('looksLikeBot', () => {
     ).toBe(true);
   });
 
+  it('does not flag a visitor whose device clock runs ahead (their inquiry was dropped silently)', () => {
+    expect(looksLikeBot({ loadedAt: Date.now() + 120_000 })).toBe(false);
+  });
+
   it('catches submissions with no loadedAt at all (no JS executed)', () => {
     expect(looksLikeBot({ name: 'Bot' })).toBe(true);
   });

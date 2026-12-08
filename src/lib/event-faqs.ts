@@ -3,12 +3,33 @@
  * pricing modules, so a price, the travel list or the revision count changes
  * here automatically. The same text feeds the visible FAQ and FAQPage markup.
  */
-import { corporateStartingPrice, corporateTierPhrase, formatPrice } from '@/lib/corporate';
+import { corporateStartingPrice, corporateTierById, corporateTierPhrase, formatPrice } from '@/lib/corporate';
 import { hourlyRateLabel } from '@/lib/hourly-rate';
-import { revisionRoundsPhrase } from '@/lib/revisions';
+import { revisionRoundsPhrase, revisionRoundsWord } from '@/lib/revisions';
+import { SESSION_CAPTURE_BASE_HOURS, SESSION_CAPTURE_PRICE, sessionCaptureAddOnById } from '@/lib/session-capture';
 import { travelPolicySentence } from '@/lib/service-area';
 
 export type Faq = { q: string; a: string };
+
+const spotlight = corporateTierById('spotlight');
+const brandFilm = corporateTierById('brand-film');
+
+/** The three rate questions leads ask in their own words: half-day, hourly, how many hours. */
+export const HALF_DAY_FAQ: Faq = {
+  q: 'What is your half-day rate?',
+  a: `Our half-day package is ${spotlight.name} at ${formatPrice(spotlight.price)}. It includes: ${spotlight.includes.join(', ')}. For a full day, ${brandFilm.name} is ${formatPrice(brandFilm.price)} and includes: ${brandFilm.includes.join(', ')}. Both prices cover the shoot and the finished, edited film.`,
+};
+
+export const HOURLY_FAQ: Faq = {
+  q: 'Do you have an hourly rate?',
+  a: `For planning and editing time, yes: ${hourlyRateLabel()}. That covers pre-production work such as treatments, shot lists, location scouts and planning calls, plus revision rounds past the ${revisionRoundsWord()} every package includes. Filming time is not billed at that rate. A shoot is priced as a package, so you know the total before we film: ${corporateTierPhrase()}.`,
+};
+
+export const SHOOT_HOURS_FAQ: Faq = {
+  q: 'How many hours is a half-day or full-day shoot?',
+  // includes[0] is the shoot-length line of each tier in corporate.ts
+  a: `${spotlight.name}: ${spotlight.includes[0]}. ${brandFilm.name}: ${brandFilm.includes[0]}. Session Capture (${formatPrice(SESSION_CAPTURE_PRICE)}, one conference talk or panel) covers up to ${SESSION_CAPTURE_BASE_HOURS} hours onsite, and each additional onsite hour is ${formatPrice(sessionCaptureAddOnById('extra-hours').price)}. Multi-day or multi-camera Corporate shoots are custom quoted after a free 30-minute discovery call.`,
+};
 
 /** "How much does <a quinceañera film> cost?" for work sold on the Corporate tiers. */
 export function corporateCostFaq(what: string): Faq {

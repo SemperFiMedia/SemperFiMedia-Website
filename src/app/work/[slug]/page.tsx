@@ -14,11 +14,32 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { Reveal } from '@/components/primitives/reveal';
 import { getCaseStudyBySlug, getAllCaseStudies } from '@/sanity/queries';
 import { urlForImage } from '@/sanity/image';
+import type { CaseStudyCategory } from '@/sanity/types';
 import { ViewContent } from '@/components/analytics/view-content';
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
 export const revalidate = 60;
+
+const FILMMAKING = { href: '/filmmaking', label: 'More filmmaking work' };
+
+// The service page each category links up to. 'events' feeds three service pages and 'real-estate' has none, so neither gets a button.
+const SERVICE_PAGES: Partial<Record<CaseStudyCategory, { href: string; label: string }>> = {
+  tactical: { href: '/corporate/mission-and-tactical', label: 'Mission & Tactical video production' },
+  faith: { href: '/corporate/faith-and-community', label: 'Church & nonprofit video production' },
+  'small-business': { href: '/corporate/small-business', label: 'Small business video production' },
+  music: { href: '/corporate/music-videos', label: 'Music video production' },
+  wedding: { href: '/weddings', label: 'Cinema wedding films' },
+  drone: { href: '/corporate/drone', label: 'Drone photography & video' },
+  'movie-production': FILMMAKING,
+  'short-film': FILMMAKING,
+  documentary: FILMMAKING,
+  interview: FILMMAKING,
+  convention: { href: '/corporate/conventions', label: 'Convention & conference coverage' },
+  birthday: { href: '/corporate/birthday-parties', label: 'Birthday party videography' },
+  quinceanera: { href: '/corporate/quinceaneras', label: 'Quinceañera videography' },
+  social: { href: '/social-reels', label: 'Social media reels' },
+};
 
 export async function generateStaticParams() {
   const all = await getAllCaseStudies();
@@ -58,6 +79,7 @@ export default async function CaseStudyPage({ params }: RouteProps) {
   // Social reels are shot 9:16; a landscape frame letterboxes them. Other
   // categories can opt in per case study (e.g. a convention covered in reels).
   const verticalMain = cs.category === 'social' || cs.videoAspect === 'vertical';
+  const servicePage = SERVICE_PAGES[cs.category];
 
   /**
    * VideoObject markup, so case studies can earn video results rather than
@@ -237,6 +259,11 @@ export default async function CaseStudyPage({ params }: RouteProps) {
             <BrassButton href="/work" variant="outline">
               See More Work
             </BrassButton>
+            {servicePage && (
+              <BrassButton href={servicePage.href} variant="outline">
+                {servicePage.label}
+              </BrassButton>
+            )}
           </div>
         </section>
       </main>

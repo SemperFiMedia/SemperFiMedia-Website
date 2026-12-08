@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   '/corporate/dj-events',
   '/corporate/arena-events',
   '/corporate/galas-and-fundraisers',
+  '/corporate/talking-head-video',
   '/weddings',
   '/social-reels',
   '/social-reels/fleming-photos',

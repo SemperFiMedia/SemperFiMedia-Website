@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   },
 };
 
-const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK ?? 'semperfimedia/discovery';
+// || not ??: the Docker build turns an unset variable into '', which ?? lets through.
+const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK || 'semperfimedia/discovery';
 
 export default function EsContactPage() {
   return (

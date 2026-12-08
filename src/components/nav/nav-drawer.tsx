@@ -53,6 +53,7 @@ const SECTIONS = [
       { href: '/corporate/mission-and-tactical', label: 'Mission & Tactical' },
       { href: '/corporate/faith-and-community', label: 'Faith & Community' },
       { href: '/corporate/small-business', label: 'Small Business' },
+      { href: '/corporate/talking-head-video', label: 'Talking-Head Video' },
     ],
   },
 ] as const;

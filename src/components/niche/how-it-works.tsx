@@ -1,13 +1,13 @@
 import { DataLabel } from '@/components/primitives/data-label';
 import { revisionRoundsPhrase } from '@/lib/revisions';
 
-/** The four steps every event job follows. Only the shoot day differs by page. */
-export function HowItWorks({ shootDay }: { shootDay: string }) {
+const EVENT_DISCOVERY =
+  'Free, 30 minutes. You give us the date, the venue, the run of show and what the video has to do. We tell you what coverage that takes.';
+
+/** The four steps every job follows. The shoot day differs by page; `discovery` replaces the event wording on non-event pages. */
+export function HowItWorks({ shootDay, discovery = EVENT_DISCOVERY }: { shootDay: string; discovery?: string }) {
   const steps = [
-    {
-      title: 'Discovery call',
-      body: 'Free, 30 minutes. You give us the date, the venue, the run of show and what the video has to do. We tell you what coverage that takes.',
-    },
+    { title: 'Discovery call', body: discovery },
     {
       title: 'Plan and quote',
       body: 'A written quote with crew size, hours, deliverables and travel spelled out. Nothing gets added after you sign.',

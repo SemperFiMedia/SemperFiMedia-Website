@@ -7,6 +7,7 @@ const ROUTES = [
   '/corporate/mission-and-tactical',
   '/corporate/music-videos',
   '/corporate/small-business',
+  '/corporate/talking-head-video',
   '/corporate/faith-and-community',
   '/corporate/conventions',
   '/corporate/quinceaneras',
@@ -23,6 +24,7 @@ for (const route of ROUTES) {
   test(`${route} loads with 200`, async ({ page }) => {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/semper fi media/i);
+    // Service pages use an absolute title (the search phrase, no brand suffix), so only require a real title.
+    await expect(page).toHaveTitle(/\S/);
   });
 }

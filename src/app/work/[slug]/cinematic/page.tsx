@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const builder = cs.poster ? urlForImage(cs.poster) : null;
   return {
     alternates: { canonical: `/work/${slug}/cinematic` },
-    title: `${cs.title} — Cinematic Edit | Semper Fi Media`,
+    title: { absolute: `${cs.title} — Cinematic Edit | Semper Fi Media` },
     description: cs.summary,
     openGraph: {
       title: `${cs.title} — Cinematic Edit`,

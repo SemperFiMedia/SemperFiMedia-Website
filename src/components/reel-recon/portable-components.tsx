@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { PortableLink } from '@/components/primitives/portable-link';
 import { urlForImage } from '@/sanity/image';
 
 // Intentionally forked from the blog's inline Portable Text config rather than
@@ -50,24 +51,7 @@ export const reelReconPortableComponents = {
       <p className="mb-5 leading-relaxed text-bone-muted">{children}</p>
     ),
   },
-  marks: {
-    link: ({
-      children,
-      value,
-    }: {
-      children?: React.ReactNode;
-      value?: { href?: string };
-    }) => (
-      <a
-        href={value?.href}
-        className="text-brass underline hover:text-golden-hour"
-        target={value?.href?.startsWith('http') ? '_blank' : undefined}
-        rel={value?.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-      >
-        {children}
-      </a>
-    ),
-  },
+  marks: { link: PortableLink },
   list: {
     bullet: ({ children }: { children?: React.ReactNode }) => (
       <ul className="mb-5 list-disc space-y-2 pl-6 text-bone-muted">{children}</ul>

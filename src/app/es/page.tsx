@@ -7,7 +7,7 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { formatPrice, weddingStartingPrice } from '@/lib/weddings';
 
 export const metadata: Metadata = {
-  title: 'Semper Fi Media — Producción de Video Cinematográfica en Dallas',
+  title: { absolute: 'Semper Fi Media — Producción de Video Cinematográfica en Dallas' },
   description:
     'Producción de video cinematográfica liderada por un Marine en Dallas–Fort Worth. Bodas estilo Netflix, quinceañeras, videos musicales y películas de marca. Precios transparentes, calidad de cine.',
   alternates: {

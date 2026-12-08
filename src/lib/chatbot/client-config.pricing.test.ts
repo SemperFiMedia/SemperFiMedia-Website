@@ -21,6 +21,8 @@ import {
   addOnPriceLabel,
   formatPrice,
 } from '@/lib/session-capture';
+import { corporateTierById } from '@/lib/corporate';
+import { hourlyRateLabel } from '@/lib/hourly-rate';
 
 const md = semperFiConfig.servicesMarkdown;
 
@@ -102,5 +104,15 @@ describe('chatbot price list', () => {
     expect(md).toContain(
       '/blog/sony-fx3-vs-sony-fx30-for-dallas-wedding-cinematography-the-definitive-guide',
     );
+  });
+
+  it('hands setup, coaching and avatar jobs to TJ instead of pricing them', () => {
+    // Owner's call: quoted per job, so the bot must not answer with the half-day package or hours times the office rate.
+    expect(md).toContain('/corporate/talking-head-video');
+    expect(md).toContain('TJ quotes personally');
+    expect(md).toContain(
+      `"Half-day rate" means Spotlight (${formatPrice(corporateTierById('spotlight').price)}).`,
+    );
+    expect(md).toContain(`${hourlyRateLabel()} is for planning and editing time only.`);
   });
 });
