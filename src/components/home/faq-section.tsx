@@ -75,11 +75,11 @@ const FAQS: FAQ[] = [
         You own the final edited film outright — use it anywhere, forever. Raw footage stays
         with Semper Fi Media by default so we can protect creative reuse (your social reels, our
         portfolio). If you want the raw files with full rights transferred to you, that&apos;s a
-        separate buyout starting at 100% of the project cost.
+        separate buyout at 100% of the project cost.
       </>
     ),
     plain:
-      'You own the final edited film outright — use it anywhere, forever. Raw footage stays with Semper Fi Media by default so we can protect creative reuse (your social reels, our portfolio). If you want the raw files with full rights transferred to you, that’s a separate buyout starting at 100% of the project cost.',
+      'You own the final edited film outright — use it anywhere, forever. Raw footage stays with Semper Fi Media by default so we can protect creative reuse (your social reels, our portfolio). If you want the raw files with full rights transferred to you, that’s a separate buyout at 100% of the project cost.',
   },
   {
     q: 'How many rounds of revisions do I get?',
