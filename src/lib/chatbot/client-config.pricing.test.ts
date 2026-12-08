@@ -115,4 +115,10 @@ describe('chatbot price list', () => {
     );
     expect(md).toContain(`${hourlyRateLabel()} is for planning and editing time only.`);
   });
+
+  it('keeps photo-plus-video brand shoots in scope', () => {
+    expect(md).toContain("We don't do standalone photography or graphic design");
+    expect(md).toContain('A request for photos together with video is in scope');
+    expect(md).toContain('/corporate/mission-and-tactical when the brand is tactical');
+  });
 });
