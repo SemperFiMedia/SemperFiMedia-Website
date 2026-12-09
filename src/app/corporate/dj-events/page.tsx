@@ -73,7 +73,10 @@ const FAQS = [
 ];
 
 export default async function DjEventsPage() {
-  const featured = await getCaseStudiesByCategory('events', 4, { newestFirst: true });
+  // The Six Flags piece is a spec promo, not live-event work, so it stays off this page.
+  const featured = (await getCaseStudiesByCategory('events', 5, { newestFirst: true }))
+    .filter((c) => c.slug.current !== 'six-flags-over-texas-family-promo')
+    .slice(0, 4);
   return (
     <>
       <Nav />
