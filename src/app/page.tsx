@@ -24,6 +24,9 @@ import {
 import { urlForImage } from '@/sanity/image';
 
 export const metadata: Metadata = {
+  title: 'Dallas–Fort Worth Videographer & Video Production',
+  description:
+    'Hire TJ Gutierrez at Semper Fi Media for video production and social media content creation across Dallas–Fort Worth. Explore brand films, event recaps and reels.',
   alternates: {
     canonical: '/',
     languages: { 'en-US': '/', 'es-US': '/es' },
