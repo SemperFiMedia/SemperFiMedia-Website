@@ -7,7 +7,7 @@ import { FeaturedWork } from '@/components/home/featured-work';
 import { DualFunnel } from '@/components/home/dual-funnel';
 import { FlagshipSpotlight } from '@/components/home/flagship-spotlight';
 import { FounderStrip } from '@/components/home/founder-strip';
-import { TestimonialFeature } from '@/components/home/testimonial-feature';
+import { GoogleReviewsStrip } from '@/components/home/google-reviews-strip';
 import { LogoWall } from '@/components/home/logo-wall';
 import { CtaCloser } from '@/components/home/cta-closer';
 import { SocialReelsPitch } from '@/components/home/social-reels-pitch';
@@ -17,7 +17,7 @@ import { FaqSection } from '@/components/home/faq-section';
 import { Reveal } from '@/components/primitives/reveal';
 import {
   getFeaturedCaseStudies,
-  getFeaturedTestimonials,
+  getAllTestimonials,
   getSocialReels,
   getHeroCaseStudy,
 } from '@/sanity/queries';
@@ -38,12 +38,15 @@ export const revalidate = 60;
 export default async function HomePage() {
   const [caseStudies, testimonials, socialReels, heroCs] = await Promise.all([
     getFeaturedCaseStudies(6),
-    getFeaturedTestimonials(),
+    getAllTestimonials(),
     getSocialReels(3),
     getHeroCaseStudy(),
   ]);
 
-  const featuredTestimonial = testimonials[0];
+  // Featured reviews lead; every Google review is counted.
+  const googleReviews = testimonials
+    .filter((t) => t.source === 'Google')
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   const heroPosterUrl = heroCs?.poster
     ? urlForImage(heroCs.poster)?.width(1920).height(1080).url() ?? undefined
     : undefined;
@@ -72,11 +75,9 @@ export default async function HomePage() {
           <FlagshipSpotlight />
         </Reveal>
         <ProcessSection />
-        {featuredTestimonial && (
-          <Reveal>
-            <TestimonialFeature testimonial={featuredTestimonial} />
-          </Reveal>
-        )}
+        <Reveal>
+          <GoogleReviewsStrip reviews={googleReviews} />
+        </Reveal>
         <Reveal>
           <LogoWall />
         </Reveal>

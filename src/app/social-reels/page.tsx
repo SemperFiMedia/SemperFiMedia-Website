@@ -13,6 +13,7 @@ import { reelCover } from '@/sanity/reel-cover';
 import { FLEMING_CLIENT } from '@/lib/fleming';
 import { formatPrice } from '@/lib/utils';
 import { SOCIAL_REEL_PRICE, SOCIAL_REEL_PACKS } from '@/lib/social-reels';
+import { monthlyPlansStartingPrice } from '@/lib/monthly-plans';
 
 const perReel = (price: number, count: number) =>
   price % count === 0
@@ -248,6 +249,13 @@ export default async function SocialReelsPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-8 text-bone-muted">
+              Want reels every month without managing it?{' '}
+              <Link href="/monthly-plans" className="text-brass underline hover:no-underline">
+                See the monthly plans
+              </Link>
+              : one shoot day a month, from {formatPrice(monthlyPlansStartingPrice())}/mo.
+            </p>
           </div>
         </section>
 

@@ -10,6 +10,7 @@ const LINKS = [
   // Secondary links only show on wide screens; between lg and xl they live in the drawer.
   { href: '/session-capture', label: 'Sessions', secondary: true },
   { href: '/social-reels', label: 'Social', secondary: true },
+  { href: '/monthly-plans', label: 'Plans', secondary: true },
   // Published rates are the core brand promise ("No surprises"), so /pricing
   // earns a slot in the bar. Reel Recon is audience-building rather than a
   // service anyone buys — it stays in the drawer and the footer.

@@ -60,6 +60,15 @@ export const CORPORATE_TIERS: readonly CorporateTier[] = [
   },
 ] as const;
 
+/**
+ * Typical finished-project ranges quoted on discovery calls (workspace
+ * playbook 01, "Quote Defaults"). Shown by the /pricing calculator.
+ */
+export const CORPORATE_TYPICAL_RANGES = [
+  { label: 'Typical small-business brand film', min: 1500, max: 3500 },
+  { label: 'Corporate or commercial', min: 3500, max: 8000 },
+] as const;
+
 export function corporateTierById(id: CorporateTierId): CorporateTier {
   const tier = CORPORATE_TIERS.find((t) => t.id === id);
   if (!tier) throw new Error(`Unknown corporate tier: ${id}`);

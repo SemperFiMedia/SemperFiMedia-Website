@@ -23,7 +23,7 @@ import {
   trailerTierById,
 } from '@/lib/trailer-editing';
 import { FILM_PRODUCTION_TIERS, tierById, tierSummarySentence } from '@/lib/film-production';
-import { SESSION_CAPTURE_PRICE } from '@/lib/session-capture';
+import { SESSION_CAPTURE_BASE_HOURS, SESSION_CAPTURE_PRICE } from '@/lib/session-capture';
 import Link from 'next/link';
 import { Nav } from '@/components/nav/nav';
 import { Footer } from '@/components/footer/footer';
@@ -31,6 +31,16 @@ import { DataLabel } from '@/components/primitives/data-label';
 import { BrassButton } from '@/components/primitives/brass-button';
 import { PricingJumpNav } from '@/components/pricing/jump-nav';
 import { OfferCatalogJsonLd } from '@/components/seo/structured-data';
+import { PriceCalculator } from '@/components/pricing/price-calculator';
+import { YouTubeEmbed } from '@/components/media/youtube-embed';
+import {
+  MONTHLY_PLANS,
+  MONTHLY_PLAN_MINIMUM_MONTHS,
+  monthlyPlanById,
+  monthlyPlansStartingPrice,
+  monthlyPlansSummary,
+} from '@/lib/monthly-plans';
+import { socialReelPack as reelPack } from '@/lib/social-reels';
 import { FaqSection } from '@/components/seo/faq-section';
 import { ViewContent } from '@/components/analytics/view-content';
 import { revisionRoundsLabel } from '@/lib/revisions';
@@ -100,6 +110,16 @@ const SERVICE_OVERVIEW = [
     description: `Vertical 9:16 reels for Instagram, TikTok, and YouTube Shorts, cut from footage you already have or added to any shoot. ${socialReelLadderLabel()}. The same rate applies to Session Capture clips and music-video cutdowns.`,
     href: '/social-reels#pricing',
     linkLabel: 'See Social Reel Pricing →',
+  },
+  {
+    id: 'monthly-plans',
+    label: 'MONTHLY PLANS',
+    title: 'Monthly Video & Reels Plans',
+    startingPrice: formatPrice(monthlyPlansStartingPrice()),
+    priceNote: `per month · ${MONTHLY_PLANS.length} plans`,
+    description: `One shoot day a month: hero videos, vertical reels and, on the upper plans, we run your accounts. ${monthlyPlansSummary()}.`,
+    href: '/monthly-plans',
+    linkLabel: 'See Monthly Plans →',
   },
   {
     id: 'trailer-editing',
@@ -182,6 +202,29 @@ const HOURLY = [
   },
 ];
 
+const battleRhythm = monthlyPlanById('battle-rhythm');
+const threeClips = reelPack(3);
+const spotlight = corporateTierById('spotlight');
+
+/** Worked examples under the calculator, built only from published prices. */
+const EXAMPLES = [
+  {
+    title: 'A Forney roofer on Battle Rhythm',
+    body: `${formatPrice(battleRhythm.price)} a month. Each month: one shoot of up to ${battleRhythm.shootHours} hours, ${battleRhythm.heroVideos} hero videos, ${battleRhythm.reels} reels and a photo drop, and we run your accounts (${battleRhythm.accountManagement?.split(',')[0]}). Forney is in our service area, so travel is included. The ${MONTHLY_PLAN_MINIMUM_MONTHS}-month minimum comes to ${formatPrice(battleRhythm.price * MONTHLY_PLAN_MINIMUM_MONTHS)}.`,
+  },
+  {
+    title: 'A keynote speaker with Session Capture plus 3 clips',
+    body: `${formatPrice(SESSION_CAPTURE_PRICE)} for the session (up to ${SESSION_CAPTURE_BASE_HOURS} hours on site, full talk in 4K) plus ${formatPrice(threeClips.price)} for ${threeClips.count} vertical clips. Total: ${formatPrice(SESSION_CAPTURE_PRICE + threeClips.price)}.`,
+  },
+  {
+    title: 'A small-business brand film at the low end',
+    body: `${spotlight.name}: ${formatPrice(spotlight.price)}. A half-day shoot with one cinematographer at a single location, cut into a 60–90 second film with ${revisionRoundsLabel().toLowerCase()}.`,
+  },
+];
+
+/** YouTube Shorts where TJ explains one price each. Paste the links here when they're posted. */
+const PRICE_SHORTS: { url: string; title: string }[] = [];
+
 const PRICING_OFFERS = [
   { name: 'Essentials Wedding Package', description: '6 hours coverage, 4-5 min highlight film, drone, USB delivery', price: String(weddingTierById('essentials').price), url: '/weddings' },
   { name: 'Cinematic Wedding Package', description: '8 hours coverage, 2 shooters, 6-8 min highlight + ceremony cut', price: String(weddingTierById('cinematic').price), url: '/weddings' },
@@ -191,6 +234,7 @@ const PRICING_OFFERS = [
   { name: 'Music Video', description: `Single-day shoot, 3-4 min music video, ${musicVideoDeliveryLabel()}`, price: String(MUSIC_VIDEO_PRICE), url: '/corporate/music-videos' },
   { name: 'Social Media Reel', description: 'One vertical 9:16 reel cut from existing footage', price: String(SOCIAL_REEL_PRICE), url: '/social-reels' },
   ...SOCIAL_REEL_PACKS.map((p) => ({ name: `Social Media Reels — ${p.count}-Pack`, description: `${p.count} vertical 9:16 reels cut from existing footage`, price: String(p.price), url: '/social-reels' })),
+  ...MONTHLY_PLANS.map((p) => ({ name: `${p.name} Monthly Plan`, description: `${p.heroVideos} hero videos and ${p.reels} vertical reels a month from one shoot of up to ${p.shootHours} hours`, price: String(p.price), url: '/monthly-plans' })),
   { name: 'Session Capture', description: 'Conference session, keynote, or panel recording. 2 hours onsite, 4K cinema camera, dual-redundant board-feed audio, slides cut in, 14-day delivery', price: String(SESSION_CAPTURE_PRICE), url: '/session-capture' },
   { name: 'Solo Operator Day', description: '10-hour film production day, Sony cinema kit, DP + audio + lighting', price: String(tierById('solo').price), url: '/film-production' },
   { name: 'B-Cam Film Production Day', description: '10-hour dual-camera day, 2 operators + full Sony package', price: String(tierById('b-cam').price), url: '/film-production' },
@@ -209,11 +253,13 @@ const PRICING_OFFERS = [
 ];
 
 const JUMP_SECTIONS = [
+  { id: 'calculator', label: 'Calculator' },
   { id: 'weddings', label: 'Weddings' },
   { id: 'corporate', label: 'Corporate' },
   { id: 'session-capture', label: 'Sessions' },
   { id: 'music-videos', label: 'Music' },
   { id: 'social-reels', label: 'Reels' },
+  { id: 'monthly-plans', label: 'Monthly' },
   { id: 'trailer-editing', label: 'Trailers' },
   { id: 'drone', label: 'Drone' },
   { id: 'website-design', label: 'Websites' },
@@ -246,6 +292,31 @@ export default function PricingPage() {
         </section>
 
         <PricingJumpNav sections={JUMP_SECTIONS} />
+
+        <section id="calculator" className="scroll-mt-32 bg-gunpowder px-6 py-20 md:px-12 md:py-24">
+          <div className="mx-auto max-w-[1200px]">
+            <DataLabel as="h2" className="mb-3">PRICE CALCULATOR · NO EMAIL NEEDED</DataLabel>
+            <p className="mb-10 max-w-2xl text-bone-muted">
+              Pick a service and see the published price right away.
+            </p>
+            <PriceCalculator />
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {EXAMPLES.map((ex) => (
+                <div key={ex.title} className="border border-bone/15 bg-gunpowder/80 p-6">
+                  <h3 className="font-serif text-xl italic">{ex.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-bone-muted">{ex.body}</p>
+                </div>
+              ))}
+            </div>
+            {PRICE_SHORTS.length > 0 && (
+              <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {PRICE_SHORTS.map((short) => (
+                  <YouTubeEmbed key={short.url} url={short.url} title={short.title} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
 
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-[1440px]">

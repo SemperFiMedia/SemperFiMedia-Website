@@ -28,6 +28,7 @@ const SECTIONS = [
       { href: '/filmmaking', label: 'Filmmaking — Films & Interviews' },
       { href: '/film-production', label: 'Film Production Day Rates' },
       { href: '/social-reels', label: 'Social Media Reels' },
+      { href: '/monthly-plans', label: 'Monthly Video Plans' },
       { href: '/pricing', label: 'Pricing Overview' },
     ],
   },

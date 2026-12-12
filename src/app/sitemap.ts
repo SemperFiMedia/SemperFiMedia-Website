@@ -26,6 +26,7 @@ const STATIC_ROUTES = [
   '/corporate/talking-head-video',
   '/weddings',
   '/social-reels',
+  '/monthly-plans',
   '/social-reels/fleming-photos',
   '/pricing',
   '/about',

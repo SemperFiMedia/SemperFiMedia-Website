@@ -25,6 +25,7 @@ const PRICE_MODULES = [
   'lib/drone.ts',
   'lib/film-production.ts',
   'lib/hourly-rate.ts',
+  'lib/monthly-plans.ts',
   'lib/music-videos.ts',
   'lib/referral.ts',
   'lib/service-area.ts',
