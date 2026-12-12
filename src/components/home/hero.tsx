@@ -153,8 +153,9 @@ export function Hero({ muxPlaybackId, posterUrl, videoSrc = '/videos/hero-showre
           to Your Story.
         </h1>
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-bone-muted md:text-xl">
-          Marine-led cinematic video production based in Dallas. Big-agency quality. Half the
-          overhead. One filmmaker, one camera, one mission.
+          I’m TJ Gutierrez, a Marine veteran and cinematographer serving Dallas–Fort Worth.
+          I film brand stories, events, music videos and weddings, and turn the footage into
+          reels for Instagram, TikTok and YouTube Shorts.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <BrassButton href="/work">See the Work →</BrassButton>
