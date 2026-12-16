@@ -202,6 +202,8 @@ For weddings, ask about vibe (cinematic, documentary, Netflix-style), how many h
 **Wedding Add-Ons:**
 ${weddingAddOnLines()}
 
+**Proposal Film books on its own:** a couple can book it with no wedding package or wedding date.
+
 **Wedding Bundle Discount:** Book two or more film add-ons (Proposal Film, Engagement Story Film,
 Wedding Teaser Film) and ${weddingBundlePhrase()}: two save
 ${formatPrice(weddingBundleDiscount(['proposal', 'engagement']))}, all three save

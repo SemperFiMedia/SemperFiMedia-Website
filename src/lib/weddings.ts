@@ -133,7 +133,7 @@ export type WeddingAddOn = {
 };
 
 export const WEDDING_ADD_ONS: readonly WeddingAddOn[] = [
-  { id: 'proposal', name: 'Proposal Film', price: 1500, note: 'Capture the actual proposal moment.', bundleGroup: 'film' },
+  { id: 'proposal', name: 'Proposal Film', price: 1500, note: 'Capture the actual proposal moment. Books on its own, no wedding package needed.', bundleGroup: 'film' },
   { id: 'engagement', name: 'Engagement Story Film', price: 2500, note: 'Posed engagement session, cinematic edit.', bundleGroup: 'film' },
   { id: 'wedding-teaser', name: 'Wedding Teaser Film (Netflix-Style)', price: 3000, note: 'Pre-wedding doc with prep + interviews.', bundleGroup: 'film' },
   { id: 'rehearsal-dinner', name: 'Rehearsal Dinner Film', price: 3000, note: '4 hrs coverage, 45-min film + speeches.' },
