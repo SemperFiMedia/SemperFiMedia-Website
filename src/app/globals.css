@@ -48,6 +48,20 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Visitors who ask their device for less motion: stop looping and entrance
+   animations and smooth scrolling. Short fades stay, they show state changes. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 body {
   background-color: #030405;
   color: #efe6d2;

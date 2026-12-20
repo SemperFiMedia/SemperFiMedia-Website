@@ -143,6 +143,13 @@ export function Hero({ muxPlaybackId, posterUrl, videoSrc = '/videos/hero-showre
         aria-hidden="true"
       />
 
+      {/* Scrim behind the headline: the showreel has its own burned-in titles. */}
+      <div
+        className="absolute inset-0 pointer-events-none bg-black/55 transition-opacity duration-500 md:bg-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-transparent"
+        style={{ opacity: muted ? 1 : 0.5 }}
+        aria-hidden="true"
+      />
+
       <div className="relative z-10 mx-auto flex min-h-[720px] max-w-[1440px] flex-col justify-center px-6 py-24 md:px-12">
         <DataLabel className="mb-6">
           SCENE 001 · TAKE 01 · ROLL A · FORNEY TX · 32.75°N

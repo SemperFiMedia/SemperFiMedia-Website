@@ -124,12 +124,12 @@ export function Footer() {
                 hello@semperfimedia.llc
               </TrackedLink>
             </li>
-            <li className="pt-3 data-label flex flex-wrap gap-3 text-[10px]">
+            <li className="pt-1 data-label flex flex-wrap gap-x-1 text-[10px]">
               {SOCIAL.map((s) => (
                 <a
                   key={s.href}
                   href={s.href}
-                  className="hover:text-bone"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-bone"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
