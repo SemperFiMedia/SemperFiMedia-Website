@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import MuxPlayer from '@mux/mux-player-react';
+import dynamic from 'next/dynamic';
+
+// Loaded only when a player mounts, so pages don't download the player (~290 KB) up front.
+const MuxPlayer = dynamic(() => import('@mux/mux-player-react'), { ssr: false });
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics/track';
 

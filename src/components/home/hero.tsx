@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import MuxPlayer from '@mux/mux-player-react';
+import dynamic from 'next/dynamic';
+
+// Loaded only when a player mounts, so pages don't download the player (~290 KB) up front.
+const MuxPlayer = dynamic(() => import('@mux/mux-player-react'), { ssr: false });
 import type MuxPlayerElement from '@mux/mux-player';
 import { DataLabel } from '@/components/primitives/data-label';
 import { BrassButton } from '@/components/primitives/brass-button';

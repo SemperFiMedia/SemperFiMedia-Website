@@ -10,8 +10,8 @@ vi.mock('@mux/mux-player-react', () => ({
 import { CinematicVideo } from './cinematic-video';
 
 describe('CinematicVideo', () => {
-  it('passes playback id to Mux player', () => {
+  it('passes playback id to Mux player', async () => {
     render(<CinematicVideo playbackId="abc123" title="Test Film" />);
-    expect(screen.getByTestId('mux-player')).toHaveAttribute('data-playback-id', 'abc123');
+    expect(await screen.findByTestId('mux-player')).toHaveAttribute('data-playback-id', 'abc123');
   });
 });

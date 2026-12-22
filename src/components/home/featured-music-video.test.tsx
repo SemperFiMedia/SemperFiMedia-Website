@@ -19,9 +19,9 @@ describe('FeaturedMusicVideo', () => {
     expect(heading).toHaveTextContent(/cole/i);
   });
 
-  it('renders the Mux player with the featured playback id', () => {
+  it('renders the Mux player with the featured playback id', async () => {
     render(<FeaturedMusicVideo />);
-    expect(screen.getByTestId('mux-player')).toHaveAttribute(
+    expect(await screen.findByTestId('mux-player')).toHaveAttribute(
       'data-playback-id',
       FEATURED_VIDEO_PLAYBACK_ID,
     );
