@@ -6,14 +6,16 @@ type Props = {
   id: string;
   title: string;
   alt: string;
+  /** 9:16 YouTube Short: vertical box and vertical poster. */
+  vertical?: boolean;
 };
 
 /** Poster + play button; the YouTube iframe only loads after a click. */
-export function YouTubeFacade({ id, title, alt }: Props) {
+export function YouTubeFacade({ id, title, alt, vertical = false }: Props) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-gunpowder">
+    <div className={`relative overflow-hidden bg-gunpowder ${vertical ? 'aspect-[9/16]' : 'aspect-video'}`}>
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
@@ -32,12 +34,12 @@ export function YouTubeFacade({ id, title, alt }: Props) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+            src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oar2' : 'maxresdefault'}.jpg`}
             alt={alt}
             loading="lazy"
             decoding="async"
-            width={1280}
-            height={720}
+            width={vertical ? 720 : 1280}
+            height={vertical ? 1280 : 720}
             onError={(e) => {
               const img = e.currentTarget;
               if (!img.src.endsWith('/hqdefault.jpg')) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;

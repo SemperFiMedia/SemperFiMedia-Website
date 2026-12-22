@@ -55,6 +55,7 @@ export const BLOG_CATEGORIES = {
       { href: '/corporate/birthday-parties', label: 'Birthday parties' },
       { href: '/corporate/dj-events', label: 'DJ, club & live music' },
       { href: '/corporate/galas-and-fundraisers', label: 'Galas & fundraisers' },
+      { href: '/corporate/marine-corps-ball', label: 'Marine Corps Balls' },
       { href: '/pricing', label: 'Published pricing' },
     ],
   },

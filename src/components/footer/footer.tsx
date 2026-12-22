@@ -27,6 +27,7 @@ const EVENTS = [
   { href: '/corporate/birthday-parties', label: 'Birthday Parties' },
   { href: '/corporate/dj-events', label: 'DJ & Live Music' },
   { href: '/corporate/galas-and-fundraisers', label: 'Galas & Fundraisers' },
+  { href: '/corporate/marine-corps-ball', label: 'Marine Corps Balls' },
   { href: '/corporate/conventions', label: 'Conventions & Conferences' },
 ] as const;
 

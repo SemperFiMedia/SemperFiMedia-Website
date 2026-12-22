@@ -132,6 +132,23 @@ export default async function GalasAndFundraisersPage() {
           caseStudies={featured}
         />
 
+        <section className="bg-gunpowder px-6 pt-20 md:px-12 md:pt-24">
+          <Link
+            href="/corporate/marine-corps-ball"
+            className="group mx-auto block max-w-[1200px] border border-brass/40 bg-texas-umber/20 p-10 transition-colors hover:bg-texas-umber/35"
+          >
+            <DataLabel className="mb-4">MILITARY BALLS</DataLabel>
+            <h2 className="font-serif text-3xl italic md:text-4xl">Marine Corps Birthday Balls</h2>
+            <p className="mt-4 max-w-2xl text-bone-muted">
+              Three 251st Marine Corps Birthday Balls filmed in 2026, each with a full film of the
+              night and the Shorts cut from it.
+            </p>
+            <DataLabel className="mt-6 transition-transform group-hover:translate-x-2">
+              SEE THE BALLS →
+            </DataLabel>
+          </Link>
+        </section>
+
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 md:grid-cols-2">
             <div>

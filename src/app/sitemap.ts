@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { env } from '@/lib/env';
 import { getAllCaseStudies, getAllBlogPosts, getAllReelReconReviews } from '@/sanity/queries';
+import { MARINE_CORPS_BALLS } from '@/lib/marine-corps-balls';
 import { BLOG_CATEGORY_SLUGS, blogCategoryHref } from '@/lib/blog-categories';
 
 const STATIC_ROUTES = [
@@ -23,6 +24,8 @@ const STATIC_ROUTES = [
   '/corporate/birthday-parties',
   '/corporate/dj-events',
   '/corporate/galas-and-fundraisers',
+  '/corporate/marine-corps-ball',
+  ...MARINE_CORPS_BALLS.map((b) => `/corporate/marine-corps-ball/${b.slug}`),
   '/corporate/talking-head-video',
   '/weddings',
   '/social-reels',

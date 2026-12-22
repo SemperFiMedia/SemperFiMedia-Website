@@ -110,6 +110,14 @@ const NICHES = [
     emphasized: false,
   },
   {
+    href: '/corporate/marine-corps-ball',
+    label: 'MILITARY BALLS',
+    title: 'Marine Corps Balls',
+    description:
+      'Three 251st Marine Corps Birthday Balls filmed in 2026: a full film of each night and the Shorts to go with it. Marine-led, so we know the ceremony.',
+    emphasized: false,
+  },
+  {
     href: '/corporate/quinceaneras',
     label: 'TRADITION',
     title: 'Quinceañeras',
