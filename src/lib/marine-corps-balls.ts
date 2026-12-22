@@ -1,5 +1,5 @@
 /**
- * Marine Corps Birthday Balls we filmed (251st birthday, 2026). All videos are on the
+ * Marine Corps Birthday Balls (251st birthday, 2026) and the 2025 birthday ceremony we filmed. All videos are on the
  * Semper Fi Media YouTube channel. Shorts with a future publishAt are scheduled
  * private uploads: pages hide them until that time.
  */
@@ -9,6 +9,11 @@ export type MarineCorpsBall = {
   slug: string;
   unit: string;
   shortUnit: string;
+  /** Page heading and card title. */
+  name: string;
+  metaTitle: string;
+  /** e.g. "251st Marine Corps birthday". */
+  occasion: string;
   when: string;
   where: string;
   film: { id: string; title: string; duration: string; length: string; publishAt: string };
@@ -23,6 +28,9 @@ export const MARINE_CORPS_BALLS: MarineCorpsBall[] = [
     slug: '2nd-battalion-14th-marines-ball-2026',
     unit: '2nd Battalion, 14th Marines',
     shortUnit: '2/14',
+    name: '2nd Battalion, 14th Marines Marine Corps Birthday Ball',
+    metaTitle: '2/14 Marine Corps Ball 2026 | 251st Birthday Film',
+    occasion: '251st Marine Corps birthday',
     when: '21 November 2026',
     where: 'Dallas–Fort Worth, Texas',
     film: {
@@ -66,6 +74,9 @@ export const MARINE_CORPS_BALLS: MarineCorpsBall[] = [
     slug: 'mag-41-marine-corps-ball-2026',
     unit: 'Marine Aircraft Group 41 (MAG-41)',
     shortUnit: 'MAG-41',
+    name: 'MAG-41 Marine Corps Birthday Ball',
+    metaTitle: 'MAG-41 Marine Corps Ball 2026 | 251st Birthday Film',
+    occasion: '251st Marine Corps birthday',
     when: 'November 2026',
     where: 'Fort Worth, Texas',
     film: {
@@ -110,6 +121,9 @@ export const MARINE_CORPS_BALLS: MarineCorpsBall[] = [
     slug: 'vmgr-234-rangers-marine-corps-ball-2026',
     unit: 'VMGR-234 "Rangers"',
     shortUnit: 'VMGR-234',
+    name: 'VMGR-234 "Rangers" Marine Corps Birthday Ball',
+    metaTitle: 'VMGR-234 Marine Corps Ball 2026 | 251st Birthday Film',
+    occasion: '251st Marine Corps birthday',
     when: '7 November 2026',
     where: 'Fort Worth, Texas',
     film: {
@@ -133,6 +147,38 @@ export const MARINE_CORPS_BALLS: MarineCorpsBall[] = [
     ],
     shorts: [
       { id: 'n5UUk3oxStk', title: 'The Marine Corps Turns 251 and This Is What It Looks Like', publishAt: '2026-11-17T23:46:45Z' },
+    ],
+  },
+  {
+    slug: 'marine-corps-birthday-ceremony-2025',
+    unit: 'Marine Corps birthday ceremony',
+    shortUnit: '2025',
+    name: '2025 Marine Corps Birthday Ceremony',
+    metaTitle: '2025 Marine Corps Birthday Ceremony | Cinematic Film',
+    occasion: 'Marine Corps birthday ceremony, 2025',
+    when: '2025',
+    where: 'Texas',
+    film: {
+      id: 'SrrWhzUc04U',
+      title: '2025 Marine Corps Birthday Ceremony | Cinematic Style',
+      duration: 'PT3M17S',
+      length: '3:17',
+      publishAt: '2025-09-23T14:51:09Z',
+    },
+    metaDescription:
+      'A cinematic film of a 2025 Marine Corps birthday ceremony: the tradition, the brotherhood and the pride. Military event videography by Semper Fi Media, Dallas–Fort Worth.',
+    intro: [
+      'The Marine Corps birthday ceremony we filmed in 2025, the year of the 250th birthday. The tradition, the brotherhood and the pride, cut into a cinematic 3-minute film.',
+      'Alongside the film we cut two Shorts from the same day for social media.',
+    ],
+    highlights: [
+      'The ceremony, filmed cinematic style on cinema cameras',
+      'The tradition, the brotherhood and the pride of the Corps',
+      'Two Shorts cut from the same day',
+    ],
+    shorts: [
+      { id: 'YOOjCTYuTrg', title: 'Why Do Marines Celebrate Like This?', publishAt: '2025-09-22T18:13:13Z' },
+      { id: '4CteeRYtmlc', title: 'What Happens at a Marine Reunion?', publishAt: '2025-09-22T18:12:24Z' },
     ],
   },
 ];

@@ -13,7 +13,7 @@ export function YouTubeVideoGrid({ videos }: { videos: YouTubeVideo[] }) {
             name={v.title}
             description={v.blurb}
             thumbnailUrl={`https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`}
-            uploadDate={VIDEOS_UPLOAD_DATE}
+            uploadDate={v.uploadDate ?? VIDEOS_UPLOAD_DATE}
             embedUrl={`https://www.youtube.com/embed/${v.youtubeId}`}
             contentUrl={`https://www.youtube.com/watch?v=${v.youtubeId}`}
             duration={v.duration}
@@ -22,6 +22,7 @@ export function YouTubeVideoGrid({ videos }: { videos: YouTubeVideo[] }) {
           <DataLabel className="mt-5 mb-2">{v.category}</DataLabel>
           <h3 className="font-serif text-2xl italic leading-tight md:text-3xl">{v.title}</h3>
           <p className="mt-3 text-bone-muted">{v.blurb}</p>
+          {v.shortId && (
           <a
             href={`https://www.youtube.com/shorts/${v.shortId}`}
             target="_blank"
@@ -30,6 +31,7 @@ export function YouTubeVideoGrid({ videos }: { videos: YouTubeVideo[] }) {
           >
             Watch the vertical Short ↗
           </a>
+          )}
         </article>
       ))}
     </div>

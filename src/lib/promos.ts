@@ -2,11 +2,14 @@
 export type YouTubeVideo = {
   title: string;
   youtubeId: string;
-  shortId: string;
+  /** Vertical Short of the same piece, if there is one. */
+  shortId?: string;
   category: string;
   blurb: string;
   alt: string;
   duration: string; // ISO 8601
+  /** YouTube publish date; defaults to VIDEOS_UPLOAD_DATE. */
+  uploadDate?: string;
 };
 
 export const VIDEOS_UPLOAD_DATE = '2026-12-22';
@@ -55,4 +58,42 @@ export const WICKED_WAYS_VIDEOS: YouTubeVideo[] = [
     alt: 'Wicked Ways singer screaming a line with her arm stretched out under the midway lights',
     duration: 'PT36S',
   },
+];
+
+/** Summer 2023 DJ pool parties at The Village apartments, Dallas (NUTRL Vodka was a sponsor). */
+export const VILLAGE_PARTY_VIDEOS: YouTubeVideo[] = [
+  {
+    title: 'Memorial Day Pool Party at The Village, Dallas',
+    youtubeId: 'MqF8aFdRkbA',
+    category: 'DJ pool party · 100K+ views on YouTube',
+    blurb:
+      'A DJ, a packed pool and a Memorial Day crowd at The Village in Dallas. Our most-watched party film.',
+    alt: 'Guests dancing in the pool at the Memorial Day pool party at The Village, Dallas',
+    duration: 'PT3M12S',
+    uploadDate: '2023-07-09',
+  },
+  {
+    title: 'NUTRL Vodka Pool Party at The Village, Dallas',
+    youtubeId: 'P1JcOKjcIAM',
+    category: 'DJ pool party · Brand sponsor',
+    blurb: 'The NUTRL Vodka pool party at The Village: the DJ, the crowd and the sponsor’s product in the shot.',
+    alt: 'Guests holding NUTRL Vodka cans at the pool party at The Village, Dallas',
+    duration: 'PT1M1S',
+    uploadDate: '2023-07-09',
+  },
+  {
+    title: 'July 4th Pool Party Promo at The Village Apartments',
+    youtubeId: 'SEL0A57zZF4',
+    category: 'Event promo · DJ pool party',
+    blurb: 'A 47-second promo for The Village’s July 4th pool party, cut from the summer’s party footage.',
+    alt: 'Stylized red kaleidoscope frame from the July 4th pool party promo at The Village',
+    duration: 'PT47S',
+    uploadDate: '2023-07-09',
+  },
+];
+
+/** Vertical DJ clips from the same Village parties. */
+export const VILLAGE_PARTY_SHORTS = [
+  { id: 'FczXSofEP_c', title: 'Summer Vibez: a DJ performance at The Village Apartments' },
+  { id: 'VrHGCeByapk', title: 'Music, dance and celebration at The Village Apartments' },
 ];

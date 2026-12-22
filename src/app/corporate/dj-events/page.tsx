@@ -8,6 +8,10 @@ import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/seo/structured-dat
 import { FaqSection } from '@/components/seo/faq-section';
 import { ServingArea } from '@/components/seo/serving-area';
 import { NicheFeaturedWork } from '@/components/niche/featured-work';
+import { YouTubeVideoGrid } from '@/components/media/youtube-video-grid';
+import { YouTubeFacade } from '@/components/media/youtube-facade';
+import { VideoJsonLd } from '@/components/seo/structured-data';
+import { VILLAGE_PARTY_SHORTS, VILLAGE_PARTY_VIDEOS } from '@/lib/promos';
 import { HowItWorks } from '@/components/niche/how-it-works';
 import { FieldNotes } from '@/components/blog/field-notes';
 import { getCaseStudiesByCategory } from '@/sanity/queries';
@@ -134,6 +138,36 @@ export default async function DjEventsPage() {
           heading="Recent events covered."
           caseStudies={featured}
         />
+
+        <section className="bg-black px-6 py-20 md:px-12 md:py-24">
+          <div className="mx-auto max-w-[1200px]">
+            <DataLabel className="mb-4">DJ POOL PARTIES · THE VILLAGE · DALLAS</DataLabel>
+            <h2 className="mb-4 font-serif text-4xl italic leading-tight md:text-5xl">
+              A summer of DJ pool parties.
+            </h2>
+            <p className="mb-10 max-w-2xl text-bone-muted">
+              Summer 2023 at The Village apartments in Dallas: DJ sets, packed pools and a NUTRL
+              Vodka sponsored party. The Memorial Day film has passed 100,000 views on YouTube.
+            </p>
+            <YouTubeVideoGrid videos={VILLAGE_PARTY_VIDEOS} />
+            <div className="mt-12 grid max-w-md grid-cols-2 gap-4">
+              {VILLAGE_PARTY_SHORTS.map((s) => (
+                <article key={s.id}>
+                  <VideoJsonLd
+                    name={s.title}
+                    description={`${s.title}. A vertical DJ clip filmed by Semper Fi Media in Dallas.`}
+                    thumbnailUrl={`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`}
+                    uploadDate="2023-07-09"
+                    embedUrl={`https://www.youtube.com/embed/${s.id}`}
+                    contentUrl={`https://www.youtube.com/shorts/${s.id}`}
+                  />
+                  <YouTubeFacade id={s.id} title={s.title} alt={s.title} vertical />
+                  <p className="mt-3 text-sm leading-snug text-bone-muted">{s.title}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 md:grid-cols-2">

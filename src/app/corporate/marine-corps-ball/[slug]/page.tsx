@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   if (!ball) return {};
   return {
     alternates: { canonical: `/corporate/marine-corps-ball/${ball.slug}` },
-    title: `${ball.shortUnit} Marine Corps Ball 2026 | 251st Birthday Film`,
+    title: ball.metaTitle,
     description: ball.metaDescription,
   };
 }
@@ -50,7 +50,7 @@ export default async function BallPage({ params }: RouteProps) {
         <VideoJsonLd
           key={s.id}
           name={s.title}
-          description={`${s.title}. A Short from the ${ball.unit} 251st Marine Corps Birthday Ball, filmed by Semper Fi Media.`}
+          description={`${s.title}. A Short from the ${ball.name}, filmed by Semper Fi Media.`}
           thumbnailUrl={`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`}
           uploadDate={s.publishAt}
           embedUrl={`https://www.youtube.com/embed/${s.id}`}
@@ -61,7 +61,7 @@ export default async function BallPage({ params }: RouteProps) {
         items={[
           { name: 'Corporate', href: '/corporate' },
           { name: 'Marine Corps Ball', href: '/corporate/marine-corps-ball' },
-          { name: ball.unit, href: `/corporate/marine-corps-ball/${ball.slug}` },
+          { name: ball.name, href: `/corporate/marine-corps-ball/${ball.slug}` },
         ]}
       />
       <Nav />
@@ -75,10 +75,10 @@ export default async function BallPage({ params }: RouteProps) {
               · {ball.when.toUpperCase()} · {ball.where.toUpperCase()}
             </DataLabel>
             <h1 className="font-serif text-4xl italic leading-[0.95] md:text-6xl">
-              {ball.unit} Marine Corps Birthday Ball
+              {ball.name}
             </h1>
             <p className="mt-6 text-lg text-bone-muted">
-              251st Marine Corps birthday · {ball.film.length} film ·{' '}
+              {ball.occasion} · {ball.film.length} film ·{' '}
               {ball.shorts.length} {ball.shorts.length === 1 ? 'Short' : 'Shorts'}
             </p>
           </div>
@@ -89,7 +89,7 @@ export default async function BallPage({ params }: RouteProps) {
             <YouTubeFacade
               id={ball.film.id}
               title={ball.film.title}
-              alt={`${ball.unit} Marine Corps Birthday Ball, filmed by Semper Fi Media`}
+              alt={`${ball.name}, filmed by Semper Fi Media`}
             />
             <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
               <div className="space-y-4 text-bone-muted">
@@ -121,7 +121,7 @@ export default async function BallPage({ params }: RouteProps) {
                   : `${ball.shorts.length} Shorts from the same night.`}
               </h2>
               <p className="mb-10 max-w-2xl text-bone-muted">
-                Every Short below was cut from the footage of this one ball, so the unit has
+                Every Short below was cut from the footage of this one event, so the unit has
                 something to post for weeks after the night.
                 {upcoming > 0 && ` ${upcoming} more are scheduled to post on YouTube this week.`}
               </p>
@@ -147,7 +147,7 @@ export default async function BallPage({ params }: RouteProps) {
                     href={`/corporate/marine-corps-ball/${b.slug}`}
                     className="font-serif text-2xl italic hover:text-brass"
                   >
-                    {b.unit} Marine Corps Ball →
+                    {b.name} →
                   </Link>
                 </li>
               ))}

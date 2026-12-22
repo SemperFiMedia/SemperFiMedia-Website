@@ -9,7 +9,7 @@ import { MARINE_CORPS_BALLS, TOTAL_BALL_SHORTS } from '@/lib/marine-corps-balls'
 
 const TITLE = 'Marine Corps Ball Videographer | Dallas–Fort Worth';
 const DESCRIPTION =
-  'Marine Corps Ball videography and cinematography in Dallas–Fort Worth. Full films and dozens of Shorts from three 251st Marine Corps Birthday Balls, filmed by a Marine-led crew.';
+  'Marine Corps Ball videography and cinematography in Dallas–Fort Worth. Full films and dozens of Shorts from three 251st Marine Corps Birthday Balls and a 2025 birthday ceremony, filmed by a Marine-led crew.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/corporate/marine-corps-ball' },
@@ -61,22 +61,22 @@ export default function MarineCorpsBallPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-bone-muted">
               We filmed three 251st Marine Corps Birthday Balls in Dallas–Fort Worth in November
-              2026. Each unit got a cinematic film of the night, and from the same footage we cut{' '}
-              {TOTAL_BALL_SHORTS} Shorts in all for their social media. Filmed and cut by hand in
+              2026, after a Marine Corps birthday ceremony in 2025. Each one got a cinematic film,
+              and from the same footage we cut {TOTAL_BALL_SHORTS} Shorts in all for social media. Filmed and cut by hand in
               DaVinci Resolve by a Marine-led crew.
             </p>
           </div>
         </section>
 
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 md:grid-cols-3">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 md:grid-cols-2">
             {MARINE_CORPS_BALLS.map((b) => (
               <Link key={b.slug} href={`/corporate/marine-corps-ball/${b.slug}`} className="group block">
                 <div className="relative aspect-video overflow-hidden bg-black">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://i.ytimg.com/vi/${b.film.id}/hqdefault.jpg`}
-                    alt={`${b.unit} Marine Corps Birthday Ball film`}
+                    alt={`${b.name} film`}
                     loading="lazy"
                     width={480}
                     height={360}
@@ -88,7 +88,7 @@ export default function MarineCorpsBallPage() {
                   {b.shorts.length === 1 ? 'SHORT' : 'SHORTS'}
                 </DataLabel>
                 <h2 className="font-serif text-2xl italic leading-tight md:text-3xl">
-                  {b.unit} Marine Corps Ball
+                  {b.name}
                 </h2>
                 <DataLabel className="mt-4 text-brass transition-transform group-hover:translate-x-2">
                   WATCH THE FILM →

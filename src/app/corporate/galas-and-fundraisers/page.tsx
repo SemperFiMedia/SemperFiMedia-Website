@@ -140,7 +140,7 @@ export default async function GalasAndFundraisersPage() {
             <DataLabel className="mb-4">MILITARY BALLS</DataLabel>
             <h2 className="font-serif text-3xl italic md:text-4xl">Marine Corps Birthday Balls</h2>
             <p className="mt-4 max-w-2xl text-bone-muted">
-              Three 251st Marine Corps Birthday Balls filmed in 2026, each with a full film of the
+              Three 251st Marine Corps Birthday Balls filmed in 2026 and a 2025 birthday ceremony, each with a full film of the
               night and the Shorts cut from it.
             </p>
             <DataLabel className="mt-6 transition-transform group-hover:translate-x-2">
