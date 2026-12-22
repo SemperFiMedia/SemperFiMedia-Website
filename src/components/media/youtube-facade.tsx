@@ -8,10 +8,12 @@ type Props = {
   alt: string;
   /** 9:16 YouTube Short: vertical box and vertical poster. */
   vertical?: boolean;
+  /** Our own poster image instead of YouTube's thumbnail. */
+  poster?: string;
 };
 
 /** Poster + play button; the YouTube iframe only loads after a click. */
-export function YouTubeFacade({ id, title, alt, vertical = false }: Props) {
+export function YouTubeFacade({ id, title, alt, vertical = false, poster }: Props) {
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -34,7 +36,7 @@ export function YouTubeFacade({ id, title, alt, vertical = false }: Props) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`https://i.ytimg.com/vi/${id}/${vertical ? 'oar2' : 'maxresdefault'}.jpg`}
+            src={poster ?? `https://i.ytimg.com/vi/${id}/${vertical ? 'oar2' : 'maxresdefault'}.jpg`}
             alt={alt}
             loading="lazy"
             decoding="async"

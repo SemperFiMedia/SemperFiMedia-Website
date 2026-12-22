@@ -10,6 +10,8 @@ export type YouTubeVideo = {
   duration: string; // ISO 8601
   /** YouTube publish date; defaults to VIDEOS_UPLOAD_DATE. */
   uploadDate?: string;
+  /** Our own poster under /public, used instead of YouTube's thumbnail. */
+  poster?: string;
 };
 
 export const VIDEOS_UPLOAD_DATE = '2026-12-22';
@@ -68,27 +70,30 @@ export const VILLAGE_PARTY_VIDEOS: YouTubeVideo[] = [
     category: 'DJ pool party · 100K+ views on YouTube',
     blurb:
       'A DJ, a packed pool and a Memorial Day crowd at The Village in Dallas. Our most-watched party film.',
-    alt: 'Guests dancing in the pool at the Memorial Day pool party at The Village, Dallas',
+    alt: 'A packed pool of guests at the Memorial Day pool party at The Village, Dallas',
     duration: 'PT3M12S',
     uploadDate: '2023-07-09',
+    poster: '/images/village/memorial-day-pool-party.webp',
   },
   {
     title: 'NUTRL Vodka Pool Party at The Village, Dallas',
     youtubeId: 'P1JcOKjcIAM',
     category: 'DJ pool party · Brand sponsor',
     blurb: 'The NUTRL Vodka pool party at The Village: the DJ, the crowd and the sponsor’s product in the shot.',
-    alt: 'Guests holding NUTRL Vodka cans at the pool party at The Village, Dallas',
+    alt: 'A guest raising a NUTRL Vodka can in the pool at The Village, Dallas',
     duration: 'PT1M1S',
     uploadDate: '2023-07-09',
+    poster: '/images/village/nutrl-vodka-pool-party.webp',
   },
   {
     title: 'July 4th Pool Party Promo at The Village Apartments',
     youtubeId: 'SEL0A57zZF4',
     category: 'Event promo · DJ pool party',
     blurb: 'A 47-second promo for The Village’s July 4th pool party, cut from the summer’s party footage.',
-    alt: 'Stylized red kaleidoscope frame from the July 4th pool party promo at The Village',
+    alt: 'July 4th Pool Party, Village in Dallas title card over the crowd in the pool',
     duration: 'PT47S',
     uploadDate: '2023-07-09',
+    poster: '/images/village/july-4th-pool-party.webp',
   },
 ];
 

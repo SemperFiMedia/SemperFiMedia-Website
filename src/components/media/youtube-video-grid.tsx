@@ -2,6 +2,7 @@ import { YouTubeFacade } from '@/components/media/youtube-facade';
 import { DataLabel } from '@/components/primitives/data-label';
 import { VideoJsonLd } from '@/components/seo/structured-data';
 import { VIDEOS_UPLOAD_DATE, type YouTubeVideo } from '@/lib/promos';
+import { env } from '@/lib/env';
 
 /** Click-to-play YouTube cards (2 across on desktop) with VideoObject markup per video. */
 export function YouTubeVideoGrid({ videos }: { videos: YouTubeVideo[] }) {
@@ -12,13 +13,13 @@ export function YouTubeVideoGrid({ videos }: { videos: YouTubeVideo[] }) {
           <VideoJsonLd
             name={v.title}
             description={v.blurb}
-            thumbnailUrl={`https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`}
+            thumbnailUrl={v.poster ? `${env.siteUrl}${v.poster}` : `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg`}
             uploadDate={v.uploadDate ?? VIDEOS_UPLOAD_DATE}
             embedUrl={`https://www.youtube.com/embed/${v.youtubeId}`}
             contentUrl={`https://www.youtube.com/watch?v=${v.youtubeId}`}
             duration={v.duration}
           />
-          <YouTubeFacade id={v.youtubeId} title={v.title} alt={v.alt} />
+          <YouTubeFacade id={v.youtubeId} title={v.title} alt={v.alt} poster={v.poster} />
           <DataLabel className="mt-5 mb-2">{v.category}</DataLabel>
           <h3 className="font-serif text-2xl italic leading-tight md:text-3xl">{v.title}</h3>
           <p className="mt-3 text-bone-muted">{v.blurb}</p>
