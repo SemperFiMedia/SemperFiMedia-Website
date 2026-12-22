@@ -9,6 +9,7 @@ const SERVICES = [
   { href: '/corporate/music-videos', label: 'Music Videos' },
   { href: '/corporate/mission-and-tactical', label: 'Mission & Tactical' },
   { href: '/corporate/small-business', label: 'Small Business Video' },
+  { href: '/corporate/promos', label: 'Promos & Commercials' },
   { href: '/corporate/talking-head-video', label: 'Talking-Head Video' },
   { href: '/social-reels', label: 'Social Media Reels' },
   { href: '/session-capture', label: 'Session Capture' },
@@ -25,7 +26,6 @@ const EVENTS = [
   { href: '/corporate/quinceaneras', label: 'Quinceañeras' },
   { href: '/corporate/birthday-parties', label: 'Birthday Parties' },
   { href: '/corporate/dj-events', label: 'DJ & Live Music' },
-  { href: '/corporate/arena-events', label: 'Arena Events' },
   { href: '/corporate/galas-and-fundraisers', label: 'Galas & Fundraisers' },
   { href: '/corporate/conventions', label: 'Conventions & Conferences' },
 ] as const;

@@ -54,6 +54,14 @@ const NICHES = [
     emphasized: false,
   },
   {
+    href: '/corporate/promos',
+    label: 'PROMOS',
+    title: 'Promos & Commercials',
+    description:
+      'Promo reels and commercials for parks, venues and brands. See the Six Flags Over Texas promos.',
+    emphasized: false,
+  },
+  {
     href: '/corporate/talking-head-video',
     label: 'ON CAMERA',
     title: 'Talking-Head Video & Studio Setup',

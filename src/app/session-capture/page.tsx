@@ -148,7 +148,8 @@ const SESSION_CAPTURE_OFFERS = [
 ];
 
 export default async function SessionCapturePage() {
-  const featured = await getCaseStudiesByCategory('events', 4);
+  // Conference coverage, not the Six Flags spec promo (which lives on /corporate/promos).
+  const featured = await getCaseStudiesByCategory('convention', 4);
 
   return (
     <>

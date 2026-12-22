@@ -39,7 +39,6 @@ const SECTIONS = [
       { href: '/corporate/quinceaneras', label: 'Quinceañeras' },
       { href: '/corporate/birthday-parties', label: 'Birthday Parties' },
       { href: '/corporate/dj-events', label: 'DJ & Live Music' },
-      { href: '/corporate/arena-events', label: 'Arena Events' },
       { href: '/corporate/galas-and-fundraisers', label: 'Galas & Fundraisers' },
       { href: '/corporate/conventions', label: 'Conventions & Conferences' },
     ],

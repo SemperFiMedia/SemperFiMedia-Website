@@ -8,6 +8,8 @@ export const REDIRECTS = [
   { source: '/a-la-carte-services', destination: '/pricing', permanent: true },
   { source: '/wedding-videos', destination: '/weddings', permanent: true },
   { source: '/party-event-videos', destination: '/corporate', permanent: true },
+  // Arena Events had no videos left after the Six Flags promo moved to Promos (Dec 22, 2026).
+  { source: '/corporate/arena-events', destination: '/corporate', permanent: true },
   { source: '/music-videos', destination: '/corporate/music-videos', permanent: true },
   { source: '/drone-capture-real-estate', destination: '/corporate', permanent: true },
   { source: '/real-estate-videos', destination: '/corporate', permanent: true },

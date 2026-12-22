@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Nav } from '@/components/nav/nav';
 import { Footer } from '@/components/footer/footer';
+import Link from 'next/link';
 import { DataLabel } from '@/components/primitives/data-label';
 import { CaseStudyTile } from '@/components/home/case-study-tile';
 import { getAllCaseStudies } from '@/sanity/queries';
@@ -29,6 +30,12 @@ export default async function WorkPage() {
             <h1 className="font-serif text-5xl italic leading-[0.95] md:text-7xl">
               Selected Films.
             </h1>
+            <Link
+              href="/corporate/promos"
+              className="data-label mt-8 inline-block text-brass underline-offset-4 hover:underline"
+            >
+              New: Promos &amp; Commercials →
+            </Link>
           </div>
         </section>
 

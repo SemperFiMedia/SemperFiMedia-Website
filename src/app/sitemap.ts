@@ -6,6 +6,7 @@ import { BLOG_CATEGORY_SLUGS, blogCategoryHref } from '@/lib/blog-categories';
 const STATIC_ROUTES = [
   '',
   '/work',
+  '/corporate/promos',
   '/corporate',
   '/corporate/mission-and-tactical',
   '/corporate/music-videos',
@@ -21,7 +22,6 @@ const STATIC_ROUTES = [
   '/corporate/quinceaneras',
   '/corporate/birthday-parties',
   '/corporate/dj-events',
-  '/corporate/arena-events',
   '/corporate/galas-and-fundraisers',
   '/corporate/talking-head-video',
   '/weddings',

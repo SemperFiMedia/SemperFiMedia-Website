@@ -5,6 +5,8 @@ import { DataLabel } from '@/components/primitives/data-label';
 import { BrassButton } from '@/components/primitives/brass-button';
 import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/seo/structured-data';
 import { NicheFeaturedWork } from '@/components/niche/featured-work';
+import { YouTubeVideoGrid } from '@/components/media/youtube-video-grid';
+import { WICKED_WAYS_VIDEOS } from '@/lib/promos';
 import { getCaseStudiesByCategory } from '@/sanity/queries';
 import { revisionRoundsLabel, revisionRoundsPhrase } from '@/lib/revisions';
 import {
@@ -101,6 +103,16 @@ export default async function MusicVideosPage() {
           heading="Recent music videos."
           caseStudies={featured}
         />
+
+        <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
+          <div className="mx-auto max-w-[1200px]">
+            <DataLabel className="mb-4">LIVE MUSIC · SIX FLAGS OVER TEXAS</DataLabel>
+            <h2 className="mb-10 font-serif text-4xl italic leading-tight md:text-5xl">
+              Wicked Ways, a Halestorm tribute band.
+            </h2>
+            <YouTubeVideoGrid videos={WICKED_WAYS_VIDEOS} />
+          </div>
+        </section>
 
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 md:grid-cols-2">

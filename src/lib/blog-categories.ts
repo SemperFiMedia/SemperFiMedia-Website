@@ -54,7 +54,6 @@ export const BLOG_CATEGORIES = {
       { href: '/corporate/quinceaneras', label: 'Quinceañeras' },
       { href: '/corporate/birthday-parties', label: 'Birthday parties' },
       { href: '/corporate/dj-events', label: 'DJ, club & live music' },
-      { href: '/corporate/arena-events', label: 'Arena & stadium events' },
       { href: '/corporate/galas-and-fundraisers', label: 'Galas & fundraisers' },
       { href: '/pricing', label: 'Published pricing' },
     ],
