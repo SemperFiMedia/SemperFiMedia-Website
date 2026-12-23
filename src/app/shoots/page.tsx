@@ -8,6 +8,7 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { getRecentShoots } from '@/sanity/queries';
 import { urlForImage } from '@/sanity/image';
 import type { CaseStudyCategory } from '@/sanity/types';
+import { MARINE_CORPS_BALLS } from '@/lib/marine-corps-balls';
 
 export const revalidate = 60;
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/shoots' },
   title: { absolute: 'Recent Shoots — What We\'ve Been Filming | Semper Fi Media' },
   description:
-    'A live feed of recent Semper Fi Media projects across Dallas–Fort Worth — weddings, quinceañeras, music videos, brand films, and more. Updated as we wrap each shoot.',
+    'A live feed of recent Semper Fi Media projects across Dallas–Fort Worth — Marine Corps Balls, conventions, weddings, music videos, brand films, and more. Updated as we wrap each shoot.',
 };
 
 const CATEGORY_LABELS: Record<CaseStudyCategory, string> = {
@@ -42,17 +43,71 @@ function formatMonth(iso: string): string {
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
 
+type Shoot = {
+  key: string;
+  href: string;
+  title: string;
+  client: string;
+  label: string;
+  /** ISO date; only the month is shown. */
+  date: string;
+  summary?: string;
+  poster: string | null;
+};
+
+/** The page covers this year's work. Older projects stay on /work and the service pages. */
+const SHOWN_SINCE = '2026-01-01';
+
+/** Posted to the site in 2026 but filmed in 2025, so not "recent shoots". */
+const FILMED_EARLIER = new Set([
+  '2025-texas-haunted-convention',
+  'high-bar-roofing-from-the-sky',
+  'high-bar-roofing-on-the-job',
+  'michael-50th-birthday-reel',
+]);
+
+/** Where the date we posted the project isn't the month we filmed it. */
+const FILMED_ON: Record<string, string> = {
+  '2026-texas-haunters-convention': '2026-07-18T12:00:00.000Z',
+};
+
+/** The 2026 balls live in code, not Sanity. All three were in November; list order is display order. */
+function ballShoots(): Shoot[] {
+  return MARINE_CORPS_BALLS.filter((b) => b.when.endsWith('November 2026')).map((b) => ({
+    key: b.slug,
+    href: `/corporate/marine-corps-ball/${b.slug}`,
+    title: b.name,
+    client: b.where,
+    label: 'Marine Corps Ball',
+    date: '2026-11-30T12:00:00.000Z',
+    summary: b.intro[0],
+    poster: `https://i.ytimg.com/vi/${b.film.id}/hqdefault.jpg`,
+  }));
+}
+
 export default async function ShootsPage() {
-  const shoots = await getRecentShoots(20);
+  const caseStudies = await getRecentShoots(40);
+  const shoots: Shoot[] = [
+    ...ballShoots(),
+    ...caseStudies
+      .filter((cs) => cs.publishedAt && cs.publishedAt >= SHOWN_SINCE && !FILMED_EARLIER.has(cs.slug.current))
+      .map((cs) => ({
+        key: cs._id,
+        href: `/work/${cs.slug.current}`,
+        title: cs.title,
+        client: cs.client,
+        label: CATEGORY_LABELS[cs.category],
+        date: FILMED_ON[cs.slug.current] ?? cs.publishedAt!,
+        summary: cs.summary,
+        poster: cs.poster ? urlForImage(cs.poster)?.width(600).height(400).url() ?? null : null,
+      })),
+  ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   // Group by month
-  const grouped = new Map<string, typeof shoots>();
-  for (const cs of shoots) {
-    if (!cs.publishedAt) continue;
-    const month = formatMonth(cs.publishedAt);
-    const arr = grouped.get(month) ?? [];
-    arr.push(cs);
-    grouped.set(month, arr);
+  const grouped = new Map<string, Shoot[]>();
+  for (const shoot of shoots) {
+    const month = formatMonth(shoot.date);
+    grouped.set(month, [...(grouped.get(month) ?? []), shoot]);
   }
 
   return (
@@ -93,22 +148,20 @@ export default async function ShootsPage() {
                 <div key={month} className="mb-16 md:mb-24">
                   <DataLabel className="mb-6 text-brass">{month.toUpperCase()}</DataLabel>
                   <div className="space-y-6">
-                    {items.map((cs) => {
-                      const posterUrl = cs.poster
-                        ? urlForImage(cs.poster)?.width(600).height(400).url() ?? null
-                        : null;
+                    {items.map((shoot) => {
                       return (
                         <Link
-                          key={cs._id}
-                          href={`/work/${cs.slug.current}`}
+                          key={shoot.key}
+                          href={shoot.href}
                           className="group grid grid-cols-1 gap-6 border-l border-brass/20 pl-6 transition-colors hover:border-brass md:grid-cols-[200px_1fr] md:items-center md:pl-8"
                         >
-                          {posterUrl ? (
+                          {shoot.poster ? (
                             <div className="relative aspect-[3/2] overflow-hidden rounded">
                               <Image
-                                src={posterUrl}
-                                alt={cs.title}
+                                src={shoot.poster}
+                                alt={shoot.title}
                                 fill
+                                unoptimized={shoot.poster.startsWith('https://i.ytimg.com')}
                                 sizes="(min-width: 768px) 200px, 100vw"
                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                               />
@@ -118,15 +171,15 @@ export default async function ShootsPage() {
                           )}
                           <div>
                             <DataLabel tone="muted" className="text-[10px]">
-                              {CATEGORY_LABELS[cs.category]} · {formatMonth(cs.publishedAt!)}
+                              {shoot.label} · {formatMonth(shoot.date)}
                             </DataLabel>
                             <h3 className="mt-1 font-serif text-2xl italic leading-tight transition-colors group-hover:text-brass md:text-3xl">
-                              {cs.title}
+                              {shoot.title}
                             </h3>
-                            <p className="mt-1 text-sm text-bone-muted">{cs.client}</p>
-                            {cs.summary && (
+                            <p className="mt-1 text-sm text-bone-muted">{shoot.client}</p>
+                            {shoot.summary && (
                               <p className="mt-3 text-sm leading-relaxed text-bone-muted line-clamp-2">
-                                {cs.summary}
+                                {shoot.summary}
                               </p>
                             )}
                           </div>
