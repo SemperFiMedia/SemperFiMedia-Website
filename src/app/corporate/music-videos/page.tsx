@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Nav } from '@/components/nav/nav';
 import { Footer } from '@/components/footer/footer';
 import { DataLabel } from '@/components/primitives/data-label';
@@ -88,6 +89,13 @@ export default async function MusicVideosPage() {
               {musicVideoPriceLabel()}. Single-day shoot. {musicVideoDeliveryLabel()}. Cinema-grade color, beat-matched
               edit, licensed music, {revisionRoundsPhrase()}. The music video your track has been
               waiting for — without the label-budget price tag.
+            </p>
+            <p className="mt-4 text-bone-muted">
+              Still looking for a place to film?{' '}
+              <Link href="/corporate/music-videos/locations" className="text-brass underline">
+                Dallas music video locations
+              </Link>
+              .
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <BrassButton href="/contact">Book a music video</BrassButton>

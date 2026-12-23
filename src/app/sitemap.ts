@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
   '/corporate',
   '/corporate/mission-and-tactical',
   '/corporate/music-videos',
+  '/corporate/music-videos/locations',
   '/corporate/drone',
   '/corporate/trailer-editing',
   '/corporate/website-design',
