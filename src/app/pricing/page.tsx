@@ -22,7 +22,7 @@ import {
   trailerTierSummary,
   trailerTierById,
 } from '@/lib/trailer-editing';
-import { FILM_PRODUCTION_TIERS, tierById, tierSummarySentence } from '@/lib/film-production';
+import { FILM_PRODUCTION_DAY_HOURS, FILM_PRODUCTION_TIERS, tierById, tierSummarySentence } from '@/lib/film-production';
 import { SESSION_CAPTURE_BASE_HOURS, SESSION_CAPTURE_PRICE } from '@/lib/session-capture';
 import Link from 'next/link';
 import { Nav } from '@/components/nav/nav';
@@ -41,23 +41,25 @@ import {
   monthlyPlansSummary,
 } from '@/lib/monthly-plans';
 import { socialReelPack as reelPack } from '@/lib/social-reels';
+import { YouTubeFacade } from '@/components/media/youtube-facade';
+import { LeadFormSection } from '@/components/contact/lead-form-section';
 import { FaqSection } from '@/components/seo/faq-section';
 import { ViewContent } from '@/components/analytics/view-content';
 import { revisionRoundsLabel } from '@/lib/revisions';
 import { HOURLY_RATE } from '@/lib/hourly-rate';
 import { SOCIAL_REEL_PRICE, SOCIAL_REEL_PACKS, socialReelLadderLabel } from '@/lib/social-reels';
 import { corporateStartingPrice, corporateTierById, corporateTierPhrase } from '@/lib/corporate';
-import { HALF_DAY_FAQ, HOURLY_FAQ, REVISIONS_FAQ, SHOOT_HOURS_FAQ } from '@/lib/event-faqs';
+import { HALF_DAY_FAQ, HOURLY_FAQ, REVISIONS_FAQ, SHOOT_HOURS_FAQ, TRAVEL_FAQ } from '@/lib/event-faqs';
 import { LAUNCH_BUNDLES, bundlePartsLabel, bundleSavings } from '@/lib/bundles';
 import { MUSIC_VIDEO_PRICE, musicVideoDeliveryLabel } from '@/lib/music-videos';
 import { droneBundleSavings, dronePackageById, droneStartingPrice } from '@/lib/drone';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/pricing' },
-  // Already 57 characters; the brand suffix would push it past what Google shows.
-  title: { absolute: 'Dallas Video Production Pricing — Half-Day & Hourly Rates' },
+  // The brand suffix would push it past what Google shows.
+  title: { absolute: 'Dallas Videographer Cost & Video Production Pricing' },
   description:
-    'Published Dallas–Fort Worth video pricing: half-day and full-day shoots, the hourly rate, weddings, session capture, music videos, websites and crew day rates.',
+    `What a videographer costs in Dallas: ${formatPrice(corporateStartingPrice())} for a half day, ${formatPrice(corporateTierById('brand-film').price)} for a full day, edit included. Published prices for events, weddings, music videos and more.`,
 };
 
 const SERVICE_OVERVIEW = [
@@ -252,6 +254,33 @@ const PRICING_OFFERS = [
   ...LAUNCH_BUNDLES.map((b) => ({ name: `${b.name} Bundle`, description: bundlePartsLabel(b), price: String(b.price), url: '/corporate/website-design' })),
 ];
 
+const fullDay = corporateTierById('brand-film');
+
+/** The short answer at the top of the page. The same sentence is the first FAQ. */
+const COST_ANSWER = `At Semper Fi Media, a videographer in Dallas costs ${formatPrice(spotlight.price)} for a half day (up to 4 hours) or ${formatPrice(fullDay.price)} for a full day (up to 8 hours). Both prices include the edit and the finished film.`;
+
+const COST_ROWS = [
+  { what: 'Half-day shoot and finished film', price: formatPrice(spotlight.price), href: '/corporate#pricing' },
+  { what: 'Full-day shoot and finished film', price: formatPrice(fullDay.price), href: '/corporate#pricing' },
+  { what: `One conference talk, up to ${SESSION_CAPTURE_BASE_HOURS} hours`, price: formatPrice(SESSION_CAPTURE_PRICE), href: '/session-capture' },
+  { what: 'Music video', price: `${formatPrice(MUSIC_VIDEO_PRICE)} flat`, href: '/corporate/music-videos#pricing' },
+  { what: 'Wedding film', price: `from ${formatPrice(weddingStartingPrice())}`, href: '/weddings#pricing' },
+  { what: 'One vertical reel', price: formatPrice(SOCIAL_REEL_PRICE), href: '/social-reels#pricing' },
+];
+
+const COST_GUIDES = [
+  { href: '/blog/wedding-videographer-cost-rockwall', label: 'Wedding videographer cost in Rockwall' },
+  { href: '/blog/quinceanera-videographer-dallas-cost-guide', label: 'Quinceañera videographer cost in Dallas' },
+  { href: '/blog/convention-recap-video-dallas-cost', label: 'Convention recap video cost in Dallas' },
+];
+
+const COST_FAQ = { q: 'How much does a videographer cost in Dallas?', a: COST_ANSWER };
+
+const DAY_RATE_FAQ = {
+  q: 'What is your videographer day rate?',
+  a: `It depends on whether you need the edit. A full-day shoot with a finished film is ${formatPrice(fullDay.price)}. If you have your own editor and only need a camera operator for a production, a ${tierById('solo').name} is ${formatPrice(tierById('solo').price)} for ${FILM_PRODUCTION_DAY_HOURS} hours, filming only.`,
+};
+
 const JUMP_SECTIONS = [
   { id: 'calculator', label: 'Calculator' },
   { id: 'weddings', label: 'Weddings' },
@@ -279,14 +308,48 @@ export default function PricingPage() {
           <div className="mx-auto max-w-[1200px]">
             <DataLabel className="mb-6">PRICING · FULL TRANSPARENCY</DataLabel>
             <h1 className="font-serif text-5xl italic leading-[0.95] md:text-7xl">
-              No surprises.
-              <br />
-              Just the work.
+              How much does a videographer cost in Dallas?
             </h1>
-            <p className="mt-8 max-w-2xl text-lg text-bone-muted">
-              Published rates across every service Semper Fi Media delivers. Tap a service below
-              to jump to its full pricing. Every package is quoted on trust — no hidden fees, no
-              mystery invoicing. Custom work is quoted transparently after a discovery call.
+            <p className="mt-8 max-w-3xl text-xl leading-relaxed text-bone">{COST_ANSWER}</p>
+            <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+              <div>
+                <ul className="border-t border-bone/15">
+                  {COST_ROWS.map((row) => (
+                    <li key={row.what} className="border-b border-bone/15">
+                      <Link href={row.href} className="flex items-baseline justify-between gap-6 py-3 transition-colors hover:text-brass">
+                        <span className="text-bone-muted">{row.what}</span>
+                        <span className="whitespace-nowrap font-serif text-xl text-brass">{row.price}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm text-bone-muted">
+                  No surprises. Just the work. Custom jobs are quoted before you book.
+                </p>
+              </div>
+              <figure>
+                <YouTubeFacade
+                  id="MreAco_xS-k"
+                  title="VMGR-234 Marine Corps Birthday Ball film"
+                  alt="Marines at the VMGR-234 Marine Corps Birthday Ball in Fort Worth"
+                />
+                <figcaption className="mt-3 text-sm text-bone-subtle">
+                  Recent work: the VMGR-234 Marine Corps Birthday Ball, Fort Worth, November 2026.
+                </figcaption>
+              </figure>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <BrassButton href="#quote">Get my price</BrassButton>
+              <BrassButton href="#calculator" variant="outline">Use the calculator</BrassButton>
+            </div>
+            <p className="mt-8 text-sm text-bone-muted">
+              Cost guides:{' '}
+              {COST_GUIDES.map((g, i) => (
+                <span key={g.href}>
+                  {i > 0 && ' · '}
+                  <Link href={g.href} className="text-brass underline">{g.label}</Link>
+                </span>
+              ))}
             </p>
           </div>
         </section>
@@ -317,6 +380,13 @@ export default function PricingPage() {
             )}
           </div>
         </section>
+
+        <LeadFormSection
+          page="/pricing"
+          service=""
+          heading="Not sure which one fits?"
+          body="Tell us what you are filming and when. We will point you to the right package, or quote it if it needs something custom. We reply within one business day."
+        />
 
         <section className="bg-gunpowder px-6 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-[1440px]">
@@ -404,7 +474,7 @@ export default function PricingPage() {
         <FaqSection
           eyebrow="PRICING FAQ"
           heading="How the half-day, full-day and hourly rates work."
-          items={[HALF_DAY_FAQ, HOURLY_FAQ, SHOOT_HOURS_FAQ, REVISIONS_FAQ]}
+          items={[COST_FAQ, HALF_DAY_FAQ, DAY_RATE_FAQ, HOURLY_FAQ, SHOOT_HOURS_FAQ, REVISIONS_FAQ, TRAVEL_FAQ]}
         />
 
         <section className="bg-black px-6 py-16 text-center md:px-12 md:py-20">
@@ -414,7 +484,8 @@ export default function PricingPage() {
             coverage detailed on the <Link href="/film-production#insurance" className="text-brass underline hover:no-underline">Film Production page</Link>.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <BrassButton href="/contact">Book a Discovery Call →</BrassButton>
+            <BrassButton href="#quote">Get my price</BrassButton>
+            <BrassButton href="/contact" variant="outline">Book a Discovery Call →</BrassButton>
           </div>
         </section>
       </main>

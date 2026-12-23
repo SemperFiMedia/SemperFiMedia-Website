@@ -191,6 +191,14 @@ describe('POST /api/contact', () => {
       expect(JSON.stringify({ ...email, text: '' })).not.toMatch(/google|mission-and-tactical/);
     });
 
+    it('names the landing page and city without any cookie choice, and drops a forged page', async () => {
+      const email = await send({ page: '/corporate/event-videographer-dallas', city: 'Garland' });
+      expect(email.text).toContain('City: Garland\nForm on page: /corporate/event-videographer-dallas\n');
+      sendMock.mockClear();
+      const forged = await send({ page: '/x\nFirst page: /forged' });
+      expect(forged.text).not.toContain('Form on page');
+    });
+
     it('says "Not recorded" when the form sent no source', async () => {
       const email = await send({}, ANALYTICS_ON);
       expect(email.text.endsWith(`\n\n---\nHow they found the site\n${NOT_RECORDED}`)).toBe(true);

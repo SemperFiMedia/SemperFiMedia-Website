@@ -21,7 +21,14 @@ function EmailLink() {
   );
 }
 
-export function ContactForm() {
+type FormProps = {
+  /** Landing pages pass their own path, so the inquiry email says which page the lead came from. Also shows the City box. */
+  page?: string;
+  /** Service picked by default. */
+  service?: string;
+};
+
+export function ContactForm(props: FormProps) {
   return (
     <Suspense
       fallback={
@@ -30,16 +37,17 @@ export function ContactForm() {
         </div>
       }
     >
-      <ContactFormInner />
+      <ContactFormInner {...props} />
     </Suspense>
   );
 }
 
-function ContactFormInner() {
+function ContactFormInner({ page, service = '' }: FormProps) {
+  const location = page ?? 'contact';
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const searchParams = useSearchParams();
-  const prefillService = searchParams?.get('service') ?? '';
+  const prefillService = searchParams?.get('service') ?? service;
   const prefillBudget = searchParams?.get('budget') ?? '';
   const prefillMessage = searchParams?.get('message') ?? '';
   const [serviceValue, setServiceValue] = useState(prefillService);
@@ -59,26 +67,26 @@ function ContactFormInner() {
   function onFieldFocus() {
     if (!startedRef.current) {
       startedRef.current = true;
-      void track('form_start', { location: 'contact' });
+      void track('form_start', { location });
     }
   }
 
   function onFieldBlur(field: string, value: string) {
     if (value && value.trim().length > 0) {
       dirtyRef.current = true;
-      void track('form_progress', { field, location: 'contact' });
+      void track('form_progress', { field, location });
     }
   }
 
   useEffect(() => {
     function onUnload() {
       if (dirtyRef.current && !submittedRef.current) {
-        void track('form_abandon', { location: 'contact' });
+        void track('form_abandon', { location });
       }
     }
     window.addEventListener('beforeunload', onUnload);
     return () => window.removeEventListener('beforeunload', onUnload);
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     if (prefillService) setServiceValue(prefillService);
@@ -192,6 +200,7 @@ function ContactFormInner() {
         />
       </div>
       <input type="hidden" name="loadedAt" value={loadedAt} readOnly />
+      {page && <input type="hidden" name="page" value={page} readOnly />}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
@@ -271,6 +280,22 @@ function ContactFormInner() {
             onBlur={(e) => onFieldBlur('eventDate', e.currentTarget.value)}
           />
         </div>
+        {page && (
+          <div>
+            <label htmlFor="city" className={labelClass}>
+              City
+            </label>
+            <input
+              id="city"
+              name="city"
+              maxLength={100}
+              autoComplete="address-level2"
+              className={inputClass}
+              onFocus={onFieldFocus}
+              onBlur={(e) => onFieldBlur('city', e.currentTarget.value)}
+            />
+          </div>
+        )}
         <div>
           <label htmlFor="budget" className={labelClass}>
             Budget

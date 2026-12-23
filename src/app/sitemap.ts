@@ -19,6 +19,7 @@ const STATIC_ROUTES = [
   '/session-capture',
   '/corporate/small-business',
   '/corporate/faith-and-community',
+  '/corporate/event-videographer-dallas',
   '/corporate/conventions',
   '/corporate/quinceaneras',
   '/corporate/birthday-parties',

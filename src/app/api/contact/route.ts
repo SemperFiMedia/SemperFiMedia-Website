@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Email service not configured' }, { status: 500 });
   }
 
-  const { name, email, phone, service, eventDate, budget, message, source } = parsed.data;
+  const { name, email, phone, service, eventDate, budget, message, source, city, page } = parsed.data;
   // Second consent check (the form does the first), read from the request's own cookie.
   const consent = readConsentFromCookie(request.headers.get('cookie') ?? '');
   const resend = new Resend(env.resend.apiKey);
@@ -74,6 +74,8 @@ export async function POST(request: Request) {
       `Service: ${service}`,
       `Event date: ${eventDate || '(not provided)'}`,
       `Budget: ${budget || '(not provided)'}`,
+      ...(city ? [`City: ${oneLine(city)}`] : []),
+      ...(page ? [`Form on page: ${page}`] : []),
       ``,
       `Message:`,
       message,

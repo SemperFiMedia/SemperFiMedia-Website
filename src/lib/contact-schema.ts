@@ -11,6 +11,9 @@ export const contactSchema = z.object({
   // Keep in step with the textarea's maxLength in contact-form.tsx, or a long inquiry is rejected.
   message: z.string().min(10).max(5000),
   event_id: z.string().optional(),
+  city: z.string().max(100).optional().or(z.literal('')),
+  // The page the form sits on (landing pages send it). Not visit tracking, so no consent needed.
+  page: z.string().max(200).regex(/^\/[\w/-]*$/).optional().catch(undefined),
   // Anti-spam: honeypot field — bots fill every input, humans never see this one.
   website: z.string().max(200).optional().or(z.literal('')),
   // Anti-spam: client timestamp from form mount — submissions <3s after load are bots.

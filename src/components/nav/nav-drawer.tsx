@@ -35,6 +35,7 @@ const SECTIONS = [
   {
     label: 'Events',
     links: [
+      { href: '/corporate/event-videographer-dallas', label: 'All Event Video' },
       { href: '/weddings', label: 'Weddings' },
       { href: '/corporate/quinceaneras', label: 'Quinceañeras' },
       { href: '/corporate/birthday-parties', label: 'Birthday Parties' },

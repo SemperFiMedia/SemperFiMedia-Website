@@ -118,6 +118,11 @@ export default function MarineCorpsBallPage() {
             Planning your unit’s Marine Corps Ball?
           </p>
           <BrassButton href="/contact">Book your ball</BrassButton>
+          <p className="mt-8 text-bone-muted">
+            <Link href="/corporate/event-videographer-dallas" className="text-brass underline">
+              See every kind of event we film
+            </Link>
+          </p>
         </section>
       </main>
       <Footer />
