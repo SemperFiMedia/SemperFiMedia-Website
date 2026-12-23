@@ -36,17 +36,6 @@ export async function getAllCaseStudies(): Promise<CaseStudy[]> {
   );
 }
 
-export async function getSocialReels(limit?: number): Promise<CaseStudy[]> {
-  if (!sanityClient) return [];
-  const slice = limit ? `[0...$limit]` : '';
-  return sanityClient.fetch(
-    groq`*[_type == "caseStudy" && category == "social"] | order(publishedAt desc)${slice}{
-      _id, title, slug, client, category, muxPlaybackId, youtubeUrl, poster, summary, publishedAt, featured
-    }`,
-    limit ? { limit } : {}
-  );
-}
-
 /**
  * A client's reel shoots, newest shoot first, with the reels inside each one
  * newest first too. Reels without a date keep their list order and go after

@@ -18,7 +18,6 @@ import { Reveal } from '@/components/primitives/reveal';
 import {
   getFeaturedCaseStudies,
   getAllTestimonials,
-  getSocialReels,
   getHeroCaseStudy,
 } from '@/sanity/queries';
 import { urlForImage } from '@/sanity/image';
@@ -36,10 +35,9 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [caseStudies, testimonials, socialReels, heroCs] = await Promise.all([
+  const [caseStudies, testimonials, heroCs] = await Promise.all([
     getFeaturedCaseStudies(6),
     getAllTestimonials(),
-    getSocialReels(3),
     getHeroCaseStudy(),
   ]);
 
@@ -70,7 +68,7 @@ export default async function HomePage() {
         <Reveal>
           <DualFunnel />
         </Reveal>
-        <SocialReelsPitch reels={socialReels} />
+        <SocialReelsPitch />
         <Reveal>
           <FlagshipSpotlight />
         </Reveal>

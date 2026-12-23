@@ -2,15 +2,9 @@ import Link from 'next/link';
 import { DataLabel } from '@/components/primitives/data-label';
 import { CinematicVideo } from '@/components/media/cinematic-video';
 import { muxVerticalPoster } from '@/lib/mux-image';
-import type { CaseStudy } from '@/sanity/types';
+import { RECENT_REELS } from '@/lib/recent-reels';
 
-type Props = {
-  reels: CaseStudy[];
-};
-
-export function SocialReelsPitch({ reels }: Props) {
-  if (reels.length === 0) return null;
-
+export function SocialReelsPitch() {
   return (
     <section
       className="bg-black px-6 py-20 md:px-12 md:py-28"
@@ -36,30 +30,19 @@ export function SocialReelsPitch({ reels }: Props) {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4">
-            {reels.slice(0, 3).map((reel) => {
-              // From the video, not Sanity — see /social-reels for why.
-              const posterUrl = reel.muxPlaybackId
-                ? muxVerticalPoster(reel.muxPlaybackId)
-                : undefined;
-              return reel.muxPlaybackId ? (
-                <CinematicVideo
-                  key={reel._id}
-                  playbackId={reel.muxPlaybackId}
-                  title={reel.title}
-                  aspect="vertical"
-                  poster={posterUrl}
-                  autoPlay
-                  muted
-                  loop
-                  className="rounded"
-                />
-              ) : (
-                <div
-                  key={reel._id}
-                  className="aspect-[9/16] rounded bg-gradient-to-br from-dusk-teal to-texas-umber"
-                />
-              );
-            })}
+            {RECENT_REELS.slice(0, 3).map((reel) => (
+              <CinematicVideo
+                key={reel.playbackId}
+                playbackId={reel.playbackId}
+                title={`${reel.title} — ${reel.event}`}
+                aspect="vertical"
+                poster={muxVerticalPoster(reel.playbackId, reel.posterTime)}
+                autoPlay
+                muted
+                loop
+                className="rounded"
+              />
+            ))}
           </div>
         </div>
       </div>
