@@ -16,8 +16,11 @@ export const metadata: Metadata = {
     'Selected films from Semper Fi Media. Corporate videos, cinema weddings, music videos, and tactical brand work across Dallas–Fort Worth.',
 };
 
+// Kept off this list at TJ's request. Their own pages stay live for direct links.
+const HIDDEN_FROM_LIST = new Set(['whitley-model-reel', 'carissa-model-reel-fleming', 'carrie-model-reel']);
+
 export default async function WorkPage() {
-  const caseStudies = await getAllCaseStudies();
+  const caseStudies = (await getAllCaseStudies()).filter((c) => !HIDDEN_FROM_LIST.has(c.slug.current));
 
   return (
     <>
