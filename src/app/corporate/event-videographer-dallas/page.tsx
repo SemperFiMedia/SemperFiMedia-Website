@@ -204,6 +204,8 @@ export default async function EventVideographerDallasPage() {
             </dl>
             <p className="mt-10 text-sm text-bone-subtle">
               <Link href="/pricing" className="text-brass underline">See every published price</Link>
+              {' · '}
+              <Link href="/corporate/sports-videographer-dallas" className="text-brass underline">Filming a game or a match? See sports video</Link>
             </p>
           </div>
         </section>

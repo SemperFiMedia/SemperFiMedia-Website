@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   WEDDING_TIERS as TIERS,
   WEDDING_ADD_ONS as ADD_ONS,
@@ -8,6 +9,7 @@ import {
   weddingBundlePhrase,
   rawFootageDrivePrice,
   weddingTierSummary,
+  contentCreationPricePhrase,
 } from '@/lib/weddings';
 import { FX3_LENS, A7S3_LENS } from '@/lib/gear';
 import { Nav } from '@/components/nav/nav';
@@ -226,6 +228,10 @@ export default async function WeddingsPage() {
                 <PricingTier key={tier.name} {...tier} href="/contact" />
               ))}
             </div>
+            <p className="mt-10 text-bone-muted">
+              Want vertical reels for Instagram and TikTok? {contentCreationPricePhrase()}.{' '}
+              <Link href="/weddings/content-creator-dallas" className="text-brass underline">See wedding content creation</Link>.
+            </p>
           </div>
         </section>
 

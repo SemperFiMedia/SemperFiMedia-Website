@@ -37,6 +37,7 @@ const SECTIONS = [
     links: [
       { href: '/corporate/event-videographer-dallas', label: 'All Event Video' },
       { href: '/weddings', label: 'Weddings' },
+      { href: '/weddings/content-creator-dallas', label: 'Wedding Reels for Social' },
       { href: '/corporate/quinceaneras', label: 'Quinceañeras' },
       { href: '/corporate/birthday-parties', label: 'Birthday Parties' },
       { href: '/corporate/dj-events', label: 'DJ & Live Music' },
@@ -49,6 +50,7 @@ const SECTIONS = [
     label: 'Niches',
     links: [
       { href: '/corporate/music-videos', label: 'Music Videos' },
+      { href: '/corporate/sports-videographer-dallas', label: 'Sports Video' },
       { href: '/corporate/drone', label: 'Drone Work' },
       { href: '/corporate/trailer-editing', label: 'Trailer Editing' },
       { href: '/corporate/website-design', label: 'Website Design' },

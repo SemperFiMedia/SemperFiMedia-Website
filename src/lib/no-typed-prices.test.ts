@@ -31,6 +31,7 @@ const PRICE_MODULES = [
   'lib/service-area.ts',
   'lib/session-capture.ts',
   'lib/social-reels.ts',
+  'lib/sports.ts',
   'lib/trailer-editing.ts',
   'lib/website-design.ts',
   'lib/weddings.ts',

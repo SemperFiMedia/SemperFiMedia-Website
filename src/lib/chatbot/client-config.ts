@@ -31,9 +31,10 @@ import {
   MILEAGE_RATE_LABEL,
   MILEAGE_ORIGIN,
 } from '@/lib/service-area';
-import { weddingTierTableRows, weddingAddOnLines, weddingStartingPrice, weddingTierById, weddingBundleDiscount, weddingBundlePhrase, rawFootageDrivePrice } from '@/lib/weddings';
+import { weddingTierTableRows, weddingAddOnLines, weddingStartingPrice, weddingTierById, contentCreationPricePhrase, weddingBundleDiscount, weddingBundlePhrase, rawFootageDrivePrice } from '@/lib/weddings';
 import { hourlyRateLabel, hourlyRateShort } from '@/lib/hourly-rate';
 import { corporateStartingPrice, corporateTierById } from '@/lib/corporate';
+import { SPORTS_INCLUDES, SPORTS_PRICE_PHRASE } from '@/lib/sports';
 import { LAUNCH_BUNDLES, bundleChatbotLines } from '@/lib/bundles';
 import { MUSIC_VIDEO_ADDITIONAL_LOCATION, MUSIC_VIDEO_DELIVERY_DAYS, musicVideoPriceLabel, musicVideoDeliveryLabel, musicVideoRushLabel, musicVideoRushFee, MUSIC_VIDEO_PRICE } from '@/lib/music-videos';
 import { droneBundleSavings, dronePackageById, droneStartingPrice } from '@/lib/drone';
@@ -168,6 +169,8 @@ const SEMPER_FI_SERVICES = `# SERVICES OVERVIEW
 
 **Cinema Weddings** (/weddings) — Netflix-documentary-style wedding films, from ${formatPrice(weddingStartingPrice())}
 **Corporate Video** (/corporate) — Brand films, commercials, mission-driven storytelling, from ${formatPrice(corporateStartingPrice())}
+**Sports Video** (/corporate/sports-videographer-dallas) — ${SPORTS_PRICE_PHRASE}: ${SPORTS_INCLUDES.join(', ')}. Sports only: other events use the Corporate tiers.
+**Wedding Content Creation** (/weddings/content-creator-dallas) — ${contentCreationPricePhrase()}. 6 hours of coverage and 3 edited vertical reels, delivered within 7 days. The wedding-film add-on is a second shooter filming vertical for 6 hours, and the 3 reels are made from that footage. The booked-alone package does not include a second shooter, so never say it does. A couple with a wedding film can instead have 3 reels cut from the film for ${formatPrice(socialReelPack(3).price)}. No loose clips and no 48-hour delivery. Raw footage is not included: it is the Raw Footage Buyout below, not the hard drive add-on.
 **Session Capture** (/session-capture) — Conference talks, keynotes, and panels recorded, ${formatPrice(SESSION_CAPTURE_PRICE)} flat
 **Music Videos** (/corporate/music-videos) — ${musicVideoPriceLabel()}
 **Social Media Reels** (/social-reels) — Vertical 9:16 reels cut from existing footage, ${socialReelLadderLabel()}

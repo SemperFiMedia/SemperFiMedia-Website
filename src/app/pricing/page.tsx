@@ -7,6 +7,10 @@ import {
   weddingTierSummary,
   weddingTierById,
   formatPrice,
+  CONTENT_CREATION_ADD_ON_INCLUDES,
+  CONTENT_CREATION_ALONE_PRICE,
+  CONTENT_CREATION_INCLUDES,
+  contentCreationAddOnPrice,
 } from '@/lib/weddings';
 import {
   WEBSITE_TIERS,
@@ -50,6 +54,7 @@ import { HOURLY_RATE } from '@/lib/hourly-rate';
 import { SOCIAL_REEL_PRICE, SOCIAL_REEL_PACKS, socialReelLadderLabel } from '@/lib/social-reels';
 import { corporateStartingPrice, corporateTierById, corporateTierPhrase } from '@/lib/corporate';
 import { HALF_DAY_FAQ, HOURLY_FAQ, REVISIONS_FAQ, SHOOT_HOURS_FAQ, TRAVEL_FAQ } from '@/lib/event-faqs';
+import { SPORTS_INCLUDES, SPORTS_PRICE } from '@/lib/sports';
 import { LAUNCH_BUNDLES, bundlePartsLabel, bundleSavings } from '@/lib/bundles';
 import { MUSIC_VIDEO_PRICE, musicVideoDeliveryLabel } from '@/lib/music-videos';
 import { droneBundleSavings, dronePackageById, droneStartingPrice } from '@/lib/drone';
@@ -82,6 +87,26 @@ const SERVICE_OVERVIEW = [
     description: `${corporateTierPhrase()}. Full Production is custom quoted. Covers every Corporate niche: Mission & Tactical, Small Business, Faith & Community, Conventions, Quinceañeras, Birthdays.`,
     href: '/corporate#pricing',
     linkLabel: 'See Corporate Pricing →',
+  },
+  {
+    id: 'sports',
+    label: 'GAMES & MATCHES',
+    title: 'Sports Video',
+    startingPrice: formatPrice(SPORTS_PRICE),
+    priceNote: 'per game or event',
+    description: `For teams, leagues, gyms, promoters and athletes. ${SPORTS_INCLUDES.join('. ')}.`,
+    href: '/corporate/sports-videographer-dallas#cost',
+    linkLabel: 'See Sports Pricing →',
+  },
+  {
+    id: 'wedding-content',
+    label: 'WEDDING REELS FOR SOCIAL',
+    title: 'Wedding Content Creation',
+    startingPrice: formatPrice(contentCreationAddOnPrice()),
+    priceNote: `added to a wedding film · ${formatPrice(CONTENT_CREATION_ALONE_PRICE)} on its own`,
+    description: `${formatPrice(CONTENT_CREATION_ALONE_PRICE)}: ${CONTENT_CREATION_INCLUDES.join('. ')}. ${formatPrice(contentCreationAddOnPrice())}: ${CONTENT_CREATION_ADD_ON_INCLUDES.join('. ')}. Or have ${reelPack(3).count} reels cut from your wedding film for ${formatPrice(reelPack(3).price)}.`,
+    href: '/weddings/content-creator-dallas#cost',
+    linkLabel: 'See Wedding Reels Pricing →',
   },
   {
     id: 'session-capture',
@@ -233,6 +258,9 @@ const PRICING_OFFERS = [
   { name: 'Heirloom Wedding Package', description: '10 hours coverage, full crew, Netflix-documentary-style story film', price: String(weddingTierById('heirloom').price), url: '/weddings' },
   { name: 'Spotlight Corporate Film', description: 'Half-day shoot, 60-90 second finished film', price: String(corporateTierById('spotlight').price), url: '/corporate' },
   { name: 'Brand Film', description: 'Full-day shoot, 2-3 minute film + social cutdowns', price: String(corporateTierById('brand-film').price), url: '/corporate' },
+  { name: 'Sports Videography', description: SPORTS_INCLUDES.join(', '), price: String(SPORTS_PRICE), url: '/corporate/sports-videographer-dallas' },
+  { name: 'Wedding Content Creation', description: CONTENT_CREATION_INCLUDES.join(', '), price: String(CONTENT_CREATION_ALONE_PRICE), url: '/weddings/content-creator-dallas' },
+  { name: 'Wedding Content Creation, added to a wedding film', description: CONTENT_CREATION_ADD_ON_INCLUDES.join(', '), price: String(contentCreationAddOnPrice()), url: '/weddings/content-creator-dallas' },
   { name: 'Music Video', description: `Single-day shoot, 3-4 min music video, ${musicVideoDeliveryLabel()}`, price: String(MUSIC_VIDEO_PRICE), url: '/corporate/music-videos' },
   { name: 'Social Media Reel', description: 'One vertical 9:16 reel cut from existing footage', price: String(SOCIAL_REEL_PRICE), url: '/social-reels' },
   ...SOCIAL_REEL_PACKS.map((p) => ({ name: `Social Media Reels — ${p.count}-Pack`, description: `${p.count} vertical 9:16 reels cut from existing footage`, price: String(p.price), url: '/social-reels' })),
@@ -265,6 +293,8 @@ const COST_ROWS = [
   { what: `One conference talk, up to ${SESSION_CAPTURE_BASE_HOURS} hours`, price: formatPrice(SESSION_CAPTURE_PRICE), href: '/session-capture' },
   { what: 'Music video', price: `${formatPrice(MUSIC_VIDEO_PRICE)} flat`, href: '/corporate/music-videos#pricing' },
   { what: 'Wedding film', price: `from ${formatPrice(weddingStartingPrice())}`, href: '/weddings#pricing' },
+  { what: 'One game or sports event', price: formatPrice(SPORTS_PRICE), href: '/corporate/sports-videographer-dallas#cost' },
+  { what: 'Wedding reels for social', price: `from ${formatPrice(contentCreationAddOnPrice())}`, href: '/weddings/content-creator-dallas#cost' },
   { what: 'One vertical reel', price: formatPrice(SOCIAL_REEL_PRICE), href: '/social-reels#pricing' },
 ];
 
@@ -285,6 +315,7 @@ const JUMP_SECTIONS = [
   { id: 'calculator', label: 'Calculator' },
   { id: 'weddings', label: 'Weddings' },
   { id: 'corporate', label: 'Corporate' },
+  { id: 'sports', label: 'Sports' },
   { id: 'session-capture', label: 'Sessions' },
   { id: 'music-videos', label: 'Music' },
   { id: 'social-reels', label: 'Reels' },
