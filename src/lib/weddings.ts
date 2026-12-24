@@ -137,7 +137,7 @@ export const WEDDING_ADD_ONS: readonly WeddingAddOn[] = [
   { id: 'engagement', name: 'Engagement Story Film', price: 2500, note: 'Posed engagement session, cinematic edit.', bundleGroup: 'film' },
   { id: 'wedding-teaser', name: 'Wedding Teaser Film (Netflix-Style)', price: 3000, note: 'Pre-wedding doc with prep + interviews.', bundleGroup: 'film' },
   { id: 'rehearsal-dinner', name: 'Rehearsal Dinner Film', price: 3000, note: '4 hrs coverage, 45-min film + speeches.' },
-  { id: 'content-creation', name: 'Wedding Content Creation', price: 1000, note: 'A second shooter filming vertical for 6 hours, plus 3 reels made from that footage, delivered within 7 days.' },
+  { id: 'content-creation', name: 'Wedding Content Creation', price: 1000, note: 'An additional shooter filming vertical for 6 hours, plus 3 reels made from that footage, delivered within 7 days.' },
   { id: 'one-min-teaser', name: 'One-Minute Teaser Film', price: 400, note: 'Built for socials.' },
   { id: 'ceremony-edit', name: 'Ceremony Film Edit', price: 850, note: 'Full multi-cam ceremony cut.' },
   { id: 'storybook', name: 'Storybook Player', price: 250, note: 'Premium gift-box video player.' },
@@ -151,8 +151,8 @@ export const WEDDING_ADD_ONS: readonly WeddingAddOn[] = [
  */
 export const CONTENT_CREATION_ALONE_PRICE = 1500;
 export const CONTENT_CREATION_INCLUDES = ['6 hours of coverage', '3 edited vertical reels', 'Delivered within 7 days'] as const;
-/** With a wedding film only: the booked-alone package does not come with a second shooter. */
-export const CONTENT_CREATION_ADD_ON_INCLUDES = ['A second shooter filming vertical for 6 hours', '3 reels made from that footage', 'Delivered within 7 days'] as const;
+/** With a wedding film only: the booked-alone package does not come with an additional shooter. */
+export const CONTENT_CREATION_ADD_ON_INCLUDES = ['An additional shooter filming vertical for 6 hours', '3 reels made from that footage', 'Delivered within 7 days'] as const;
 
 /** "$1,500 on its own, or $1,000 added to a wedding film" */
 export function contentCreationPricePhrase(): string {

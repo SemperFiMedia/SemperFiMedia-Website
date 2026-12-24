@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: `Why is the add-on ${formatPrice(contentCreationAddOnPrice())} when ${REEL_PACK.count} reels cut from the film are ${formatPrice(REEL_PACK.price)}?`,
-    a: `The ${formatPrice(REEL_PACK.price)} reels are cut from your wedding film. The ${formatPrice(contentCreationAddOnPrice())} add-on puts a second shooter at your wedding, filming vertical for 6 hours, and the ${REEL_PACK.count} reels are made from that footage.`,
+    a: `The ${formatPrice(REEL_PACK.price)} reels are cut from your wedding film. The ${formatPrice(contentCreationAddOnPrice())} add-on puts an additional shooter at your wedding, filming vertical for 6 hours, and the ${REEL_PACK.count} reels are made from that footage.`,
   },
   {
     q: 'How fast do we get the reels?',
