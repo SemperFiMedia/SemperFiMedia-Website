@@ -114,7 +114,7 @@ const FAQS = [
   },
   {
     q: 'Do I own the footage?',
-    a: `${FOOTAGE_RIGHTS_ANSWER} Post the finished file, embed it and put it on your speaker reel. The same policy applies to every service we offer.`,
+    a: `${FOOTAGE_RIGHTS_ANSWER} Post the finished file, embed it and put it on your speaker reel. The same policy applies to every film we edit.`,
   },
   {
     q: 'How fast is delivery?',

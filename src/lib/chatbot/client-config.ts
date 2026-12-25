@@ -75,7 +75,7 @@ import {
 import { REVISION_ROUNDS, revisionRoundsLabel } from '@/lib/revisions';
 import { referralRewardLabel } from '@/lib/referral';
 import { A7S3_LENS, FX3_LENS, cameraPackageSentence } from '@/lib/gear';
-import { BUYOUT_NOTE, FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
+import { BUYOUT_NOTE, CAMERA_ONLY_RIGHTS_ANSWER, FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
 
 /** Session Capture facts, rendered from the single source of truth. */
 const SESSION_CAPTURE_INCLUDE_LINES = SESSION_CAPTURE_INCLUDES_SHORT.map(
@@ -342,6 +342,8 @@ workers' comp. ${insuranceUpgradeSentence()}. Equipment coverage is
 always included — SFM carries year-round inland marine on all owned gear, at no cost to the
 production.
 
+**Who owns the footage on a camera-only day (a Film Production day with no editing by us):** ${CAMERA_ONLY_RIGHTS_ANSWER} This applies only to Film Production days where Semper Fi Media does no editing. Never offer it on weddings, corporate films, session capture, reels or anything else we edit.
+
 # DRONE (/corporate/drone)
 
 Owner-operated DJI kit. TJ flies every drone shot himself and edits it in-house, no
@@ -379,7 +381,7 @@ These apply across every service:
 
 - **Pre-Production Consulting: ${hourlyRateLabel()}** — treatment writing, shot list development, location scouts, pre-production meetings. Billed hourly whether on Zoom or in person.
 - **Raw Footage Buyout: 100% of project cost** — ${BUYOUT_NOTE}
-- **Who owns the film and footage:** ${FOOTAGE_RIGHTS_ANSWER} Never tell a client they own the finished film or any edit without a buyout. The raw footage hard drive is a copy of the files only and moves no rights. If a client wants to monetize the videos without a buyout, do not quote a percentage: TJ covers it on the discovery call.
+- **Who owns the film and footage:** ${FOOTAGE_RIGHTS_ANSWER} Never tell a client they own the finished film or any edit without a buyout. The raw footage hard drive is a copy of the files only and moves no rights. If a client wants to monetize the videos without a buyout, do not quote a percentage: TJ covers it on the discovery call. The one exception is camera-only Film Production days (see FILM PRODUCTION).
 - **Extra Revisions: ${hourlyRateLabel()}** — every package includes ${REVISION_ROUNDS} rounds. Additional rounds billed hourly; most edits are tightened in under an hour.
 - **Social Reels: ${socialReelLadderLabel()}** — one rate on every service: standalone reels from existing footage, Session Capture clips, and music-video cutdowns. Packs apply automatically, and an order is never quoted above a larger pack.
 - **Rush Delivery: quoted up front** — faster than the standard 2–4 week turnaround. Note the exceptions: Session Capture publishes a flat ${formatPrice(sessionCaptureAddOnById('rush-delivery').price)} rush, Music Videos publish ${musicVideoRushLabel()}, and Trailer Editing publishes ${trailerRushLabel()}.

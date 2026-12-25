@@ -259,8 +259,8 @@ export function ProductionConfigurator() {
             <div>
               <DataLabel className="mb-1">STEP 4 · LOGISTICS</DataLabel>
               <p className="mb-5 text-sm text-bone-muted">
-                Per diem is required on every shoot day — one day, per crew member. Travel days,
-                prep days, and raw footage buyout are quoted on the discovery call.
+                Per diem is required on every shoot day — one day, per crew member. Travel days
+                and prep days are quoted on the discovery call.
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div
@@ -350,7 +350,7 @@ export function ProductionConfigurator() {
                 </div>
                 <p className="mt-2 text-[11px] text-bone-subtle">
                   Final quote confirmed on your production call. Overtime, travel beyond our service area,
-                  multi-day per diem, and raw footage buyout quoted separately.
+                  and multi-day per diem quoted separately.
                 </p>
               </div>
 

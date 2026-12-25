@@ -17,6 +17,7 @@ import {
   insuranceUpgradeSentence,
   tierSummarySentence,
 } from '@/lib/film-production';
+import { CAMERA_ONLY_RIGHTS_ANSWER, CAMERA_ONLY_RIGHTS_QUESTION } from '@/lib/rights';
 import { Nav } from '@/components/nav/nav';
 import { Footer } from '@/components/footer/footer';
 import { DataLabel } from '@/components/primitives/data-label';
@@ -24,7 +25,7 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { PricingTier } from '@/components/pricing/pricing-tier';
 import { PricingJumpNav } from '@/components/pricing/jump-nav';
 import { ProductionConfigurator } from '@/components/film-production/production-configurator';
-import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/seo/structured-data';
+import { ServiceJsonLd, BreadcrumbJsonLd, FaqJsonLd } from '@/components/seo/structured-data';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/film-production' },
@@ -62,7 +63,7 @@ const FILM_PRODUCTION_LOGISTICS = [
   { name: 'Mileage (beyond service area)', price: `${MILEAGE_RATE_LABEL}/mi`, note: `Measured from ${MILEAGE_ORIGIN}. Outside ${travelIncludedListShort()}.` },
   { name: 'Per Diem (multi-day)', price: `${formatPrice(PER_DIEM_RATE)}/day`, note: 'M&IE only. Lodging billed at cost.' },
   { name: 'Rush Delivery', price: 'Quoted', note: 'Faster than the 2–4 week standard turnaround.' },
-  { name: 'Raw Footage Buyout', price: '100%', note: 'Of project cost. Transfers all rights, including copyright and monetization.' },
+  { name: 'Raw Footage Buyout', price: '100%', note: 'Of project cost, on jobs we edit. Transfers all rights, including copyright and monetization. No buyout fee on camera-only days.' },
 ];
 
 const SECTIONS = [
@@ -85,6 +86,7 @@ export default function FilmProductionPage() {
         { name: 'Home', href: '/' },
         { name: 'Film Production', href: '/film-production' },
       ]} />
+      <FaqJsonLd items={[{ q: CAMERA_ONLY_RIGHTS_QUESTION, a: CAMERA_ONLY_RIGHTS_ANSWER }]} />
       <main>
         <section className="bg-gradient-to-br from-gunpowder via-dusk-teal to-black px-6 pt-28 pb-16 md:px-12 md:pt-36 md:pb-24">
           <div className="mx-auto max-w-[1200px]">
@@ -223,6 +225,16 @@ export default function FilmProductionPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="footage-rights" className="scroll-mt-32 border-t border-brass/15 bg-gunpowder px-6 py-20 md:px-12 md:py-24">
+          <div className="mx-auto max-w-[1440px]">
+            <DataLabel className="mb-3 text-brass">04 · FOOTAGE RIGHTS</DataLabel>
+            <h3 className="mb-4 font-serif text-3xl italic leading-tight md:text-4xl">
+              {CAMERA_ONLY_RIGHTS_QUESTION}
+            </h3>
+            <p className="max-w-3xl text-bone-muted">{CAMERA_ONLY_RIGHTS_ANSWER}</p>
           </div>
         </section>
 
