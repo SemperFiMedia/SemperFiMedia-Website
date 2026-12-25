@@ -62,7 +62,7 @@ const FILM_PRODUCTION_LOGISTICS = [
   { name: 'Mileage (beyond service area)', price: `${MILEAGE_RATE_LABEL}/mi`, note: `Measured from ${MILEAGE_ORIGIN}. Outside ${travelIncludedListShort()}.` },
   { name: 'Per Diem (multi-day)', price: `${formatPrice(PER_DIEM_RATE)}/day`, note: 'M&IE only. Lodging billed at cost.' },
   { name: 'Rush Delivery', price: 'Quoted', note: 'Faster than the 2–4 week standard turnaround.' },
-  { name: 'Raw Footage Buyout', price: '100%', note: 'Of project cost. Transfers all media rights.' },
+  { name: 'Raw Footage Buyout', price: '100%', note: 'Of project cost. Transfers all rights, including copyright and monetization.' },
 ];
 
 const SECTIONS = [

@@ -75,6 +75,7 @@ import {
 import { REVISION_ROUNDS, revisionRoundsLabel } from '@/lib/revisions';
 import { referralRewardLabel } from '@/lib/referral';
 import { A7S3_LENS, FX3_LENS, cameraPackageSentence } from '@/lib/gear';
+import { BUYOUT_NOTE, FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
 
 /** Session Capture facts, rendered from the single source of truth. */
 const SESSION_CAPTURE_INCLUDE_LINES = SESSION_CAPTURE_INCLUDES_SHORT.map(
@@ -377,7 +378,8 @@ A request for photos together with video is in scope, so do not turn it away. Wh
 These apply across every service:
 
 - **Pre-Production Consulting: ${hourlyRateLabel()}** — treatment writing, shot list development, location scouts, pre-production meetings. Billed hourly whether on Zoom or in person.
-- **Raw Footage Buyout: 100% of project cost** — transfers all media rights of the raw files. SFM retains no rights to the footage.
+- **Raw Footage Buyout: 100% of project cost** — ${BUYOUT_NOTE}
+- **Who owns the film and footage:** ${FOOTAGE_RIGHTS_ANSWER} Never tell a client they own the finished film or any edit without a buyout. The raw footage hard drive is a copy of the files only and moves no rights. If a client wants to monetize the videos without a buyout, do not quote a percentage: TJ covers it on the discovery call.
 - **Extra Revisions: ${hourlyRateLabel()}** — every package includes ${REVISION_ROUNDS} rounds. Additional rounds billed hourly; most edits are tightened in under an hour.
 - **Social Reels: ${socialReelLadderLabel()}** — one rate on every service: standalone reels from existing footage, Session Capture clips, and music-video cutdowns. Packs apply automatically, and an order is never quoted above a larger pack.
 - **Rush Delivery: quoted up front** — faster than the standard 2–4 week turnaround. Note the exceptions: Session Capture publishes a flat ${formatPrice(sessionCaptureAddOnById('rush-delivery').price)} rush, Music Videos publish ${musicVideoRushLabel()}, and Trailer Editing publishes ${trailerRushLabel()}.
@@ -417,7 +419,7 @@ If asked about gear in detail, refer them to the blog posts listed at the end of
 - **Booking lead time:** Peak season (Mar–Jun, Sep–Nov) book 6–9 months out. Off-peak 2–3 months.
 - **Destination weddings:** Yes, quoted with travel + lodging.
 - **Delivery time:** 4–8 weeks for highlight; Heirloom tier includes a 48-hour social teaser.
-- **Raw footage:** Available as a ${formatPrice(rawFootageDrivePrice())} hard drive add-on, or full Raw Buyout (100% of project cost) for full rights.
+- **Raw footage:** Available as a ${formatPrice(rawFootageDrivePrice())} hard drive add-on (a copy of the files, no rights), or full Raw Buyout (100% of project cost), which transfers all rights in the film and footage.
 - **Rain plans:** Cinema cameras handle weather; indoor backups scoped on the discovery call. Texas weather doesn't kill weddings — bad planning does.
 - **LGBTQ+ weddings:** Absolutely. Every couple, every story, full craft. Always Faithful means always.
 - **Deposit:** 50% to lock the date; balance due one week before the wedding day.

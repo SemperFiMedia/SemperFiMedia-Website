@@ -77,9 +77,8 @@ const STEPS: Step[] = [
         Every format you need: hero cut, vertical and square versions (9:16 &amp; 1:1),
         broadcast master, web-optimized, and raw selects on request.
         <span className="mt-3 block text-sm text-bone-subtle">
-          *Raw footage buyouts are 100% of project cost and transfer full media rights.
-          Once delivered, Semper Fi Media retains no rights to the footage — priced to
-          protect the creative reuse you and we both benefit from.
+          *Raw footage buyouts are 100% of project cost and transfer all rights in
+          the film and the footage to you. Semper Fi Media keeps none.
         </span>
       </>
     ),

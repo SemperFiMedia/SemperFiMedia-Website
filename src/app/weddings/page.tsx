@@ -76,7 +76,7 @@ const FAQ = [
   },
   {
     q: 'Will we get the raw footage?',
-    a: `Raw footage is available as an add-on (${formatPrice(rawFootageDrivePrice())} hard drive) or as part of a full Raw Footage Buyout (priced to transfer all media rights). Most couples don\'t need the raw — but if you want it, we deliver it.`,
+    a: `Raw footage is available as an add-on (${formatPrice(rawFootageDrivePrice())} hard drive, a copy of the files with no rights transferred) or as part of a full Raw Footage Buyout (100% of the project cost, and all rights in the film and footage transfer to you). Most couples don\'t need the raw — but if you want it, we deliver it.`,
   },
   {
     q: 'What if it rains?',

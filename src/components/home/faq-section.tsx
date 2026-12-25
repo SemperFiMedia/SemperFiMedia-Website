@@ -9,6 +9,7 @@ import { motion } from 'framer-motion';
 import { DataLabel } from '@/components/primitives/data-label';
 import { FaqJsonLd } from '@/components/seo/structured-data';
 import { revisionRoundsWord, revisionRoundsWordCapitalized } from '@/lib/revisions';
+import { FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
 
 /**
  * `plain` mirrors the rendered answer as text. Google requires the FAQPage
@@ -70,16 +71,8 @@ const FAQS: FAQ[] = [
   },
   {
     q: 'Who owns the final video and footage?',
-    a: (
-      <>
-        You own the final edited film outright — use it anywhere, forever. Raw footage stays
-        with Semper Fi Media by default so we can protect creative reuse (your social reels, our
-        portfolio). If you want the raw files with full rights transferred to you, that&apos;s a
-        separate buyout at 100% of the project cost.
-      </>
-    ),
-    plain:
-      'You own the final edited film outright — use it anywhere, forever. Raw footage stays with Semper Fi Media by default so we can protect creative reuse (your social reels, our portfolio). If you want the raw files with full rights transferred to you, that’s a separate buyout at 100% of the project cost.',
+    a: FOOTAGE_RIGHTS_ANSWER,
+    plain: FOOTAGE_RIGHTS_ANSWER,
   },
   {
     q: 'How many rounds of revisions do I get?',

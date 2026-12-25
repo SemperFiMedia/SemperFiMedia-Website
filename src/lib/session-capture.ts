@@ -14,6 +14,7 @@ import {
 } from '@/lib/service-area';
 import { revisionRoundsLabel, revisionRoundsPhrase, revisionRoundsWordCapitalized } from '@/lib/revisions';
 import { HOURLY_RATE } from '@/lib/hourly-rate';
+import { BUYOUT_NOTE } from '@/lib/rights';
 import { SOCIAL_REEL_PRICE, SOCIAL_REEL_PACKS, socialReelsPrice, socialReelLadderLabel } from '@/lib/social-reels';
 
 export const SESSION_CAPTURE_PRICE = 1000;
@@ -189,7 +190,7 @@ export const SESSION_CAPTURE_POLICIES = [
     name: 'Raw Footage Buyout',
     price: '100%',
     unit: 'of project cost',
-    note: 'Transfers all media rights of the raw files to you. Semper Fi Media retains no rights to the footage — priced to protect future creative reuse.',
+    note: BUYOUT_NOTE,
   },
   {
     label: 'BEYOND OUR AREA',

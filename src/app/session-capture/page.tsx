@@ -21,6 +21,7 @@ import {
   sessionCaptureAddOnById,
 } from '@/lib/session-capture';
 import { revisionRoundsPhrase } from '@/lib/revisions';
+import { FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
 
 export const metadata: Metadata = {
   title: 'Conference Videographer Dallas — Session Capture for Speakers',
@@ -105,7 +106,7 @@ const FAQS = [
   },
   {
     q: 'What if the organizer is already recording the session?',
-    a: 'Most conference recordings are a locked wide shot from the back of the room with house audio, delivered whenever the organizer gets around to it, often with their branding on it and their terms attached to how you can use it. If that is what you need, take it and save the money. If you want a framed 4K image, board-feed audio, your slides cut in at full resolution, and a file you own outright in 14 days, that is a different product. Plenty of speakers book us alongside the organizer recording and use ours for everything public-facing.',
+    a: 'Most conference recordings are a locked wide shot from the back of the room with house audio, delivered whenever the organizer gets around to it, often with their branding on it and their terms attached to how you can use it. If that is what you need, take it and save the money. If you want a framed 4K image, board-feed audio, your slides cut in at full resolution, and a finished file in 14 days that you can use for as long as you like, that is a different product. Plenty of speakers book us alongside the organizer recording and use ours for everything public-facing.',
   },
   {
     q: 'What if my session runs long?',
@@ -113,7 +114,7 @@ const FAQS = [
   },
   {
     q: 'Do I own the footage?',
-    a: 'You own the finished edited file outright — post it, license it, put it on your speaker reel, use it forever. Raw footage stays with Semper Fi Media by default so we can protect creative reuse on both sides. If you want the raw files with full rights transferred to you, that is a buyout at 100% of the project cost, the same policy that applies to every service we offer.',
+    a: `${FOOTAGE_RIGHTS_ANSWER} Post the finished file, embed it and put it on your speaker reel. The same policy applies to every service we offer.`,
   },
   {
     q: 'How fast is delivery?',

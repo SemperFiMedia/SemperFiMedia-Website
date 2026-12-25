@@ -58,6 +58,7 @@ import { SPORTS_INCLUDES, SPORTS_PRICE } from '@/lib/sports';
 import { LAUNCH_BUNDLES, bundlePartsLabel, bundleSavings } from '@/lib/bundles';
 import { MUSIC_VIDEO_PRICE, musicVideoDeliveryLabel } from '@/lib/music-videos';
 import { droneBundleSavings, dronePackageById, droneStartingPrice } from '@/lib/drone';
+import { BUYOUT_NOTE } from '@/lib/rights';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/pricing' },
@@ -211,7 +212,7 @@ const HOURLY = [
     name: 'Raw Footage Buyout',
     price: '100%',
     unit: 'of project cost',
-    note: 'Transfers all media rights of the raw files to you. Semper Fi Media retains no rights to the footage — priced to protect future creative reuse.',
+    note: BUYOUT_NOTE,
   },
   {
     label: 'ADDITIONAL REVISIONS',

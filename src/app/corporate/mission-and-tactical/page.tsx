@@ -13,6 +13,7 @@ import { getCaseStudiesByCategory } from '@/sanity/queries';
 import { corporateStartingPrice, corporateTierById, corporateTierPhrase, formatPrice } from '@/lib/corporate';
 import { HALF_DAY_FAQ, REVISIONS_FAQ, TRAVEL_FAQ, corporateCostFaq } from '@/lib/event-faqs';
 import { socialReelLadderLabel } from '@/lib/social-reels';
+import { FOOTAGE_RIGHTS_ANSWER } from '@/lib/rights';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/corporate/mission-and-tactical' },
@@ -66,7 +67,7 @@ const FAQS = [
   TRAVEL_FAQ,
   {
     q: 'Who owns the footage and the photos?',
-    a: 'You own the finished, edited video outright and can use it anywhere, forever. Raw footage stays with Semper Fi Media unless you buy it out; the raw footage buyout is listed on our pricing page. Usage terms for the product stills are written into your quote.',
+    a: `${FOOTAGE_RIGHTS_ANSWER} Usage terms for the product stills are written into your quote.`,
   },
   REVISIONS_FAQ,
 ];

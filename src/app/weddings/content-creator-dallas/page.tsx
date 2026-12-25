@@ -68,7 +68,7 @@ const FAQS = [
   },
   {
     q: 'Is the raw footage included?',
-    a: 'No. You get the 3 edited reels. Raw footage is a separate buyout, priced at 100% of the project cost, and it transfers all media rights in the raw files to you.',
+    a: 'No. You get the 3 edited reels. Raw footage is a separate buyout, priced at 100% of the project cost, and it transfers all rights in the reels and the footage to you, including copyright and monetization.',
   },
   {
     q: 'Do I need this if I am already booking a wedding film?',

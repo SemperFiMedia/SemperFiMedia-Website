@@ -50,7 +50,7 @@ const INCLUDED = [
   'Color grade, sound design and licensed music.',
   'Captions burned in for silent autoplay.',
   'Every video is cut by hand.',
-  'You own every finished edit.',
+  'Use every finished edit, for as long as you like.',
 ];
 
 export default function MonthlyPlansPage() {
