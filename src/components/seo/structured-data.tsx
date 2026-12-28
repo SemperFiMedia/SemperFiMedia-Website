@@ -23,8 +23,8 @@ export function LocalBusinessJsonLd() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 32.818504,
-      longitude: -96.7320961,
+      latitude: 32.7479,
+      longitude: -96.4719,
     },
     areaServed: seoAreaServed(),
     sameAs: [

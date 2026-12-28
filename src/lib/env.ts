@@ -90,5 +90,8 @@ export const env = {
     profileUrl:
       process.env.NEXT_PUBLIC_GBP_PROFILE_URL ??
       'https://www.google.com/maps/place/?q=place_id:ChIJ02w-UYGzToYR-HUWwucuIHo',
+    // Google's "Embed a map" code for the profile, without the language ending. Its 0x… id is the same place as placeId.
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d420000!2d-96.972127!3d32.9283389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864eb381513e6cd3%3A0x7a202ee7c21675f8!2sSemper%20Fi%20Media',
   },
 } as const;

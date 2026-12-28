@@ -4,6 +4,7 @@ import { Footer } from '@/components/footer/footer';
 import { DataLabel } from '@/components/primitives/data-label';
 import { ContactForm } from '@/components/contact/contact-form';
 import { CalEmbed } from '@/components/contact/cal-embed';
+import { GoogleProfileMap } from '@/components/contact/google-profile-map';
 
 export const metadata: Metadata = {
   title: 'Contact — Book a Discovery Call',
@@ -50,6 +51,8 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
+        <GoogleProfileMap />
       </main>
       <Footer />
     </>

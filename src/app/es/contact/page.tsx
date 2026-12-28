@@ -4,6 +4,7 @@ import { FooterEs } from '@/components/footer/footer-es';
 import { DataLabel } from '@/components/primitives/data-label';
 import { ContactForm } from '@/components/contact/contact-form';
 import { CalEmbed } from '@/components/contact/cal-embed';
+import { GoogleProfileMap } from '@/components/contact/google-profile-map';
 
 export const metadata: Metadata = {
   title: 'Contacto — Reservar Llamada de Descubrimiento',
@@ -57,6 +58,8 @@ export default function EsContactPage() {
             </div>
           </div>
         </section>
+
+        <GoogleProfileMap lang="es" />
       </main>
       <FooterEs />
     </div>
