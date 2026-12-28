@@ -316,7 +316,7 @@ export default async function WeddingsPage() {
         <TestimonialsGrid
           testimonials={testimonials}
           eyebrow="MORE REVIEWS"
-          heading="Real couples. Real reviews."
+          heading="Real clients. Real reviews."
           limit={6}
         />
 
