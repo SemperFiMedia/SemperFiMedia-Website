@@ -6,17 +6,27 @@ import { BrassButton } from '@/components/primitives/brass-button';
 import { YouTubeVideoGrid } from '@/components/media/youtube-video-grid';
 import { NicheFeaturedWork } from '@/components/niche/featured-work';
 import { BreadcrumbJsonLd } from '@/components/seo/structured-data';
+import { FaqSection } from '@/components/seo/faq-section';
 import { getCaseStudiesByCategory } from '@/sanity/queries';
+import { BOOKING_FAQ, REVISIONS_FAQ, SHOOT_HOURS_FAQ, TRAVEL_FAQ, corporateCostFaq } from '@/lib/event-faqs';
 import { SIX_FLAGS_PROMOS } from '@/lib/promos';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   alternates: { canonical: '/corporate/promos' },
-  title: { absolute: 'Promos & Commercials | Semper Fi Media' },
+  title: { absolute: 'Commercial Video Production in Dallas | Semper Fi Media' },
   description:
-    'Cinematic promo reels and commercials filmed in Dallas–Fort Worth by Semper Fi Media.',
+    'Commercial and promo video production in Dallas–Fort Worth, for venues, parks and brands. Marine-led crew, published prices, cut by hand in DaVinci Resolve.',
 };
+
+const FAQS = [
+  corporateCostFaq('a commercial or promo video in Dallas'),
+  SHOOT_HOURS_FAQ,
+  REVISIONS_FAQ,
+  TRAVEL_FAQ,
+  BOOKING_FAQ,
+];
 
 export default async function PromosPage() {
   // Promo case studies (category "events"): each tile opens its own full page.
@@ -36,7 +46,7 @@ export default async function PromosPage() {
           <div className="mx-auto max-w-[1200px]">
             <DataLabel className="mb-6">CORPORATE · PROMOS</DataLabel>
             <h1 className="font-serif text-5xl italic leading-[0.95] md:text-7xl">
-              Promos &amp; Commercials
+              Commercial &amp; Promo Video Production in Dallas
             </h1>
             <p className="mt-6 max-w-xl text-lg text-bone-muted">
               Filmed and cut by hand in DaVinci Resolve. Dallas–Fort Worth.
@@ -59,6 +69,8 @@ export default async function PromosPage() {
           heading="The longer cuts."
           caseStudies={promoCaseStudies}
         />
+
+        <FaqSection eyebrow="COMMON QUESTIONS" heading="Before you book." items={FAQS} />
 
         <section className="bg-gunpowder px-6 py-20 text-center md:px-12 md:py-24">
           <p className="mb-6 font-serif text-2xl italic md:text-3xl">

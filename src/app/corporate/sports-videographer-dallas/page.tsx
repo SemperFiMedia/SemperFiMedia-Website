@@ -102,7 +102,7 @@ export default async function SportsVideographerDallasPage() {
               filmed by a Marine-led crew. {SPORTS_PRICE_PHRASE}.
             </p>
             <figure className="mt-10">
-              <CinematicVideo playbackId={REEL_ID} title={REEL_TITLE} poster={REEL_POSTER} className="rounded" />
+              <CinematicVideo playbackId={REEL_ID} title={REEL_TITLE} poster={REEL_POSTER} className="rounded" priority />
               <figcaption className="mt-3 text-sm text-bone-subtle">
                 Wrestling at a Fright Fest event in Arlington, Texas. Our own project, filmed and cut by hand in DaVinci Resolve.
               </figcaption>

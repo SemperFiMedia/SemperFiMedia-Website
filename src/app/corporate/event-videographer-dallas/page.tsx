@@ -111,7 +111,7 @@ export default async function EventVideographerDallasPage() {
             </p>
             {hero?.muxPlaybackId && (
               <figure className="mt-10">
-                <CinematicVideo playbackId={hero.muxPlaybackId} title={hero.title} poster={heroPoster} className="rounded" />
+                <CinematicVideo playbackId={hero.muxPlaybackId} title={hero.title} poster={heroPoster} className="rounded" priority />
                 <figcaption className="mt-3 text-sm text-bone-subtle">{hero.title}, filmed by Semper Fi Media.</figcaption>
               </figure>
             )}

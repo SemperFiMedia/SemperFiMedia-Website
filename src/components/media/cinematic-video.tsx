@@ -20,6 +20,8 @@ type Props = {
   poster?: string;
   accentColor?: string;
   aspect?: Aspect;
+  /** First-screen video: load the poster right away and keep it until the player paints over it. */
+  priority?: boolean;
 };
 
 const ASPECT_CLASS: Record<Aspect, string> = {
@@ -40,6 +42,7 @@ export function CinematicVideo({
   poster,
   accentColor = '#D4A057',
   aspect = 'video',
+  priority = false,
 }: Props) {
   const playedRef = useRef(false);
   const firedRef = useRef<Set<number>>(new Set());
@@ -82,13 +85,14 @@ export function CinematicVideo({
       ref={containerRef}
       className={cn('relative overflow-hidden bg-gunpowder', ASPECT_CLASS[aspect], className)}
     >
-      {!shouldMount && poster && (
+      {(!shouldMount || priority) && poster && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={poster}
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -104,7 +108,7 @@ export function CinematicVideo({
         playsInline
         preload={autoPlay ? 'auto' : 'none'}
         poster={poster}
-        style={{ width: '100%', height: '100%' }}
+        style={{ position: 'relative', width: '100%', height: '100%' }}
         onPlay={() => {
           if (playedRef.current) return;
           playedRef.current = true;

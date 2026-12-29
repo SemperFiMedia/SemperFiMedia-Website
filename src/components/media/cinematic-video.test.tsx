@@ -14,4 +14,10 @@ describe('CinematicVideo', () => {
     render(<CinematicVideo playbackId="abc123" title="Test Film" />);
     expect(await screen.findByTestId('mux-player')).toHaveAttribute('data-playback-id', 'abc123');
   });
+
+  it('keeps a high-priority poster in place on a first-screen video', async () => {
+    const { container } = render(<CinematicVideo playbackId="abc" title="T" poster="/p.jpg" priority />);
+    await screen.findByTestId('mux-player');
+    expect(container.querySelector('img')).toHaveAttribute('loading', 'eager');
+  });
 });
