@@ -2,15 +2,15 @@ import Link from 'next/link';
 import { DataLabel } from '@/components/primitives/data-label';
 import { BlogPostCard } from '@/components/blog/post-card';
 import { getBlogPostsByCategory } from '@/sanity/queries';
-import { BLOG_CATEGORIES, blogCategoryHref } from '@/lib/blog-categories';
+import { BLOG_CATEGORIES, blogCategoryHref, leadWith } from '@/lib/blog-categories';
 import type { BlogCategory } from '@/sanity/types';
 
 /**
- * "From The Field Notes": the three newest posts in a category, shown on that
- * category's service page. Renders nothing until the category has a post.
+ * "From The Field Notes": three posts from a category, shown on that
+ * category's service page: the guides named in `lead`, then the newest. Renders nothing until the category has a post.
  */
-export async function FieldNotes({ category }: { category: BlogCategory }) {
-  const posts = await getBlogPostsByCategory(category, 3);
+export async function FieldNotes({ category, lead = [] }: { category: BlogCategory; lead?: string[] }) {
+  const posts = leadWith(await getBlogPostsByCategory(category), lead, 3);
   if (posts.length === 0) return null;
   return (
     <section className="border-t border-brass/15 bg-gunpowder px-6 py-20 md:px-12 md:py-24">

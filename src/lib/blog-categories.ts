@@ -156,3 +156,9 @@ export function isBlogCategory(value: string): value is BlogCategory {
 }
 
 export const blogCategoryHref = (category: BlogCategory) => `/blog/category/${category}`;
+
+/** The guides a page names come first, in that order; the newest posts fill the rest. */
+export function leadWith<T extends { slug: { current: string } }>(posts: T[], slugs: string[], limit: number): T[] {
+  const named = slugs.flatMap((s) => posts.filter((p) => p.slug.current === s));
+  return [...named, ...posts.filter((p) => !named.includes(p))].slice(0, limit);
+}

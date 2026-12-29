@@ -150,7 +150,14 @@ export default async function QuinceanerasPage() {
           </div>
         </section>
 
-        <FieldNotes category="events" />
+        <FieldNotes
+          category="events"
+          lead={[
+            'quinceanera-videographer-dallas-cost-guide',
+            'quinceanera-timeline-mass-to-last-dance',
+            'quinceanera-video-checklist-two-weeks-before',
+          ]}
+        />
 
         <FaqSection eyebrow="QUINCEAÑERA FAQ" heading="What families ask first." items={FAQS} />
 

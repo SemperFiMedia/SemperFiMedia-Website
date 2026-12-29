@@ -204,7 +204,14 @@ export default async function DjEventsPage() {
 
         <HowItWorks shootDay="We load in before doors, patch into the board, and film the set, the crowd and the room for the whole coverage window." />
 
-        <FieldNotes category="events" />
+        <FieldNotes
+          category="events"
+          lead={[
+            'dj-set-club-night-video-dallas',
+            'club-concert-video-low-light-dallas',
+            'vertical-clips-promoters-club-night-dallas',
+          ]}
+        />
 
         <FaqSection
           eyebrow="DJ & LIVE MUSIC FAQ"

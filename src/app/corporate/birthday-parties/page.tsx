@@ -151,7 +151,14 @@ export default async function BirthdayPartiesPage() {
           </div>
         </section>
 
-        <FieldNotes category="events" />
+        <FieldNotes
+          category="events"
+          lead={[
+            'birthday-party-videographer-dallas-guide',
+            'surprise-birthday-party-video-dallas',
+            'birthday-toast-audio-video-dallas',
+          ]}
+        />
 
         <FaqSection eyebrow="BIRTHDAY FILM FAQ" heading="What hosts ask first." items={FAQS} />
 

@@ -184,7 +184,14 @@ export default async function GalasAndFundraisersPage() {
 
         <HowItWorks shootDay="We arrive before your guests, mic the podium and the emcee, and film the room, the program and the people from the first arrival to the last table." />
 
-        <FieldNotes category="events" />
+        <FieldNotes
+          category="events"
+          lead={[
+            'gala-fundraiser-video-shot-list-dallas',
+            'gala-speeches-awards-paddle-raise-video-dallas',
+            'nonprofit-video-one-shoot-day-dallas',
+          ]}
+        />
 
         <FaqSection
           eyebrow="GALA & FUNDRAISER FAQ"

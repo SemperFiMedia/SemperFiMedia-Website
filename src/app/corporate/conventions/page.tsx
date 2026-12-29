@@ -203,7 +203,14 @@ export default async function ConventionsPage() {
           </div>
         </section>
 
-        <FieldNotes category="conventions" />
+        <FieldNotes
+          category="conventions"
+          lead={[
+            'convention-recap-video-dallas-cost',
+            'trade-show-booth-video-dallas',
+            'conference-keynote-recording-dallas',
+          ]}
+        />
 
         <FaqSection eyebrow="CONVENTION & CONFERENCE FAQ" heading="What organizers ask first." items={FAQS} />
 
