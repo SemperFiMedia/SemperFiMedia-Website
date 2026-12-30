@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useConsent } from '@/components/analytics/consent-provider';
 import { TrackedLink } from '@/components/analytics/tracked-link';
 
 const STORAGE_KEY = 'sfm-social-follow-dismissed-until';
 const DISMISS_DAYS = 30;
-const REVEAL_DELAY_MS = 8_000;
 const REVEAL_SCROLL_RATIO = 0.5;
 
 const SOCIALS: Array<{
@@ -90,29 +90,19 @@ function isDismissed(): boolean {
 }
 
 export function SocialFollowWidget() {
+  const { bannerOpen } = useConsent();
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    if (isDismissed()) return;
-
-    const timer = window.setTimeout(() => setVisible(true), REVEAL_DELAY_MS);
-
+    // Lower half of the page only, so it never sits on the hero buttons.
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= REVEAL_SCROLL_RATIO) {
-        setVisible(true);
-        window.clearTimeout(timer);
-        window.removeEventListener('scroll', onScroll);
-      }
+      setVisible(max > 0 && window.scrollY / max >= REVEAL_SCROLL_RATIO && !isDismissed());
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   function dismiss() {
@@ -127,13 +117,14 @@ export function SocialFollowWidget() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {/* Wait for the cookie choice: two stacked popups hid the hero buttons. */}
+      {visible && !bannerOpen && (
         <motion.aside
           initial={{ opacity: 0, x: -40, y: 40 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
           exit={{ opacity: 0, x: -40, y: 40 }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-          className="fixed bottom-5 left-5 z-[55] w-[min(320px,calc(100vw-2.5rem))] rounded-2xl border border-brass/30 bg-gunpowder/95 p-4 shadow-2xl backdrop-blur-md"
+          className="fixed bottom-5 left-5 z-[55] w-[min(320px,calc(100vw-6.5rem))] rounded-2xl border border-brass/30 bg-gunpowder/95 p-4 shadow-2xl backdrop-blur-md"
           role="complementary"
           aria-label="Follow Semper Fi Media on social media"
         >

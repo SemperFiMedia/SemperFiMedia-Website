@@ -26,7 +26,7 @@ export function Nav() {
       role="banner"
     >
       <nav
-        className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-12 md:py-5"
+        className="mx-auto flex max-w-[1536px] items-center justify-between px-6 py-4 md:px-12 md:py-5"
         aria-label="Primary"
       >
         <Link
@@ -38,7 +38,7 @@ export function Nav() {
         <div className="flex items-center gap-4 md:gap-8">
           <ul className="hidden items-center gap-6 text-sm font-medium lg:flex">
             {LINKS.map((link) => (
-              <li key={link.href} className={'secondary' in link ? 'hidden xl:block' : undefined}>
+              <li key={link.href} className={'secondary' in link ? 'hidden min-[1360px]:block' : undefined}>
                 <Link
                   href={link.href}
                   className="text-bone-muted transition-colors hover:text-bone"
@@ -57,7 +57,7 @@ export function Nav() {
           </Link>
           <Link
             href="/contact"
-            className="data-label hidden bg-brass px-5 py-3 font-bold text-gunpowder transition-colors hover:bg-golden-hour sm:inline-block"
+            className="data-label hidden whitespace-nowrap bg-brass px-5 py-3 font-bold text-gunpowder transition-colors hover:bg-golden-hour sm:inline-block"
           >
             Book a Call
           </Link>

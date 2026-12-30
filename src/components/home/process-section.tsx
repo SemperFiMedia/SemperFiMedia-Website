@@ -91,7 +91,7 @@ export function ProcessSection() {
       className="bg-black px-6 py-20 md:px-12 md:py-28"
       aria-label="How we work"
     >
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1440px]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -8,7 +8,7 @@ export function DualFunnel() {
     <section className="grid grid-cols-1 md:grid-cols-2" aria-label="Choose your funnel">
       <Link
         href="/corporate"
-        className="group relative flex min-h-[440px] flex-col justify-center overflow-hidden bg-gunpowder px-8 py-20 md:px-12 md:py-24 border-r border-brass/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+        className="group relative flex min-h-[440px] flex-col justify-center overflow-hidden bg-gunpowder px-6 py-20 md:px-12 md:py-24 md:pl-[max(3rem,calc(100%-720px))] border-r border-brass/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
       >
         <Image
           src="/images/corporate-panel.jpg"
@@ -43,7 +43,7 @@ export function DualFunnel() {
 
       <Link
         href="/weddings"
-        className="group relative flex min-h-[440px] flex-col justify-center overflow-hidden bg-texas-umber px-8 py-20 text-gunpowder md:px-12 md:py-24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gunpowder"
+        className="group relative flex min-h-[440px] flex-col justify-center overflow-hidden bg-texas-umber px-6 py-20 text-gunpowder md:px-12 md:py-24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gunpowder"
       >
         <Image
           src="/images/wedding-panel.jpg"

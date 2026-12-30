@@ -15,7 +15,7 @@ export function SocialReelsPitch() {
           <div>
             <DataLabel className="mb-4">NEW · SOCIAL MEDIA REELS</DataLabel>
             <h2 className="font-serif text-4xl italic leading-tight md:text-5xl">
-              The footage you own<br />already makes reels.
+              Your finished film<br />already makes reels.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-bone-muted">
               Music video, wedding, brand film — we cut your finished video into scroll-stopping
@@ -29,7 +29,7 @@ export function SocialReelsPitch() {
               See reel work →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4">
             {RECENT_REELS.slice(0, 3).map((reel) => (
               <CinematicVideo
                 key={reel.playbackId}

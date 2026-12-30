@@ -5,7 +5,7 @@ import { DataLabel } from '@/components/primitives/data-label';
 export function FounderStrip() {
   return (
     <section className="bg-black px-6 py-24 md:px-12 md:py-32" aria-label="Founder story">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-16 md:grid-cols-2 md:items-center">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 md:grid-cols-2 md:items-center">
         <div className="relative aspect-[4/5] overflow-hidden bg-texas-umber">
           <Image
             src="/images/tj-founder.jpg"

@@ -30,7 +30,7 @@ export function FooterEs() {
       className="border-t border-brass/15 bg-black px-6 py-16 text-bone-subtle md:px-12"
       role="contentinfo"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 md:grid-cols-4">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <div className="font-serif text-2xl italic text-bone">
             Semper Fi <span className="text-brass">Media</span>

@@ -12,15 +12,16 @@ import { LogoWall } from '@/components/home/logo-wall';
 import { CtaCloser } from '@/components/home/cta-closer';
 import { SocialReelsPitch } from '@/components/home/social-reels-pitch';
 import { FeaturedMusicVideo } from '@/components/home/featured-music-video';
+import { RecentProof } from '@/components/home/recent-proof';
+import { StraightAnswers } from '@/components/home/straight-answers';
 import { ProcessSection } from '@/components/home/process-section';
 import { FaqSection } from '@/components/home/faq-section';
 import { Reveal } from '@/components/primitives/reveal';
 import {
   getFeaturedCaseStudies,
   getAllTestimonials,
-  getHeroCaseStudy,
+  getCaseStudyBySlug,
 } from '@/sanity/queries';
-import { urlForImage } from '@/sanity/image';
 
 export const metadata: Metadata = {
   title: 'Dallas–Fort Worth Videographer & Video Production',
@@ -35,30 +36,33 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [caseStudies, testimonials, heroCs] = await Promise.all([
+  const [caseStudies, testimonials, vidSummit] = await Promise.all([
     getFeaturedCaseStudies(6),
     getAllTestimonials(),
-    getHeroCaseStudy(),
+    getCaseStudyBySlug('vidsummit-2026'),
   ]);
 
   // Featured reviews lead; every Google review is counted.
   const googleReviews = testimonials
     .filter((t) => t.source === 'Google')
     .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
-  const heroPosterUrl = heroCs?.poster
-    ? urlForImage(heroCs.poster)?.width(1920).height(1080).url() ?? undefined
-    : undefined;
 
   return (
     <>
       <Nav />
       <main>
-        <Hero muxPlaybackId={heroCs?.muxPlaybackId} posterUrl={heroPosterUrl} />
+        <Hero />
         <Reveal>
           <PositioningStrip />
         </Reveal>
         <Reveal>
-          <FeaturedMusicVideo />
+          <RecentProof vidSummit={vidSummit} />
+        </Reveal>
+        <Reveal>
+          <FlagshipSpotlight />
+        </Reveal>
+        <Reveal>
+          <StraightAnswers />
         </Reveal>
         {caseStudies.length > 0 && (
           <Reveal>
@@ -68,10 +72,10 @@ export default async function HomePage() {
         <Reveal>
           <DualFunnel />
         </Reveal>
-        <SocialReelsPitch />
         <Reveal>
-          <FlagshipSpotlight />
+          <FeaturedMusicVideo />
         </Reveal>
+        <SocialReelsPitch />
         <ProcessSection />
         <Reveal>
           <GoogleReviewsStrip reviews={googleReviews} />

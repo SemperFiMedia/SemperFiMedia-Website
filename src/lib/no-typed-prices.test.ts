@@ -49,6 +49,8 @@ const NOT_OUR_PRICES: ReadonlyArray<[file: string, text: string, why: string]> =
   ['app/corporate/website-design/page.tsx', '(~$10/yr for .com)', 'registrar cost the client pays'],
   ['app/corporate/website-design/page.tsx', 'italic">$0</h3>', 'free handoff option'],
   ['app/film-production/page.tsx', 'Covers $1M per occurrence / $2M aggregate', 'insurance coverage limits'],
+  ['components/home/straight-answers.tsx', '$1M liability coverage available', 'insurance coverage limits'],
+  ['components/home/straight-answers.tsx', 'responsabilidad civil de $1 millón disponible', 'insurance coverage limits'],
   ['lib/chatbot/client-config.ts', 'Covers $1M per occurrence / $2M aggregate', 'insurance coverage limits'],
   ['app/film-production/page.tsx', 'charge $25–$75 per cert', 'competitor comparison'],
   ['components/contact/contact-form.tsx', 'Under $3,000', 'budget bracket'],

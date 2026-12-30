@@ -16,6 +16,12 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: /book a call/i })).toHaveAttribute('href', '/contact');
   });
 
+  it('renders the Spanish headline and links', () => {
+    render(<Hero lang="es" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/siempre fieles/i);
+    expect(screen.getByRole('link', { name: /reservar/i })).toHaveAttribute('href', '/es/contact');
+  });
+
   it('defers the showreel video until a real user gesture', () => {
     const { container } = render(<Hero />);
     // Untrusted (synthetic) events must NOT mount the video — Lighthouse fix.
@@ -47,7 +53,7 @@ describe('Hero', () => {
     });
     expect(container.querySelector('video')).toHaveAttribute(
       'src',
-      '/videos/hero-showreel.mp4',
+      '/videos/home-hero.mp4',
     );
   });
 });

@@ -14,7 +14,7 @@ export function NavEs() {
       role="banner"
     >
       <nav
-        className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-12 md:py-5"
+        className="mx-auto flex max-w-[1536px] items-center justify-between px-6 py-4 md:px-12 md:py-5"
         aria-label="Principal"
       >
         <Link
@@ -38,7 +38,7 @@ export function NavEs() {
           </ul>
           <Link
             href="/es/contact"
-            className="data-label bg-brass px-5 py-3 font-bold text-gunpowder transition-colors hover:bg-golden-hour"
+            className="data-label bg-brass px-3 py-3 sm:px-5 font-bold text-gunpowder transition-colors hover:bg-golden-hour"
           >
             Reservar
           </Link>
